@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "今天吃啥-4.0.html")
 BASE_URL = "https://chhchh110-stack.github.io/eatwhat/"
-VERSION = "4.1"
+VERSION = "4.2"
 
 def build_index():
     html = open(SRC, encoding="utf-8").read()

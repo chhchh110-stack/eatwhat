@@ -1,5 +1,5 @@
-/* 今天吃啥 — 4.1 离线缓存（先给缓存，后台更新） */
-const CACHE = 'eatwhat-4.1';
+/* 今天吃啥 — 4.2 离线缓存（先给缓存，后台更新） */
+const CACHE = 'eatwhat-4.2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './share.png'];
 
 self.addEventListener('install', e => {
