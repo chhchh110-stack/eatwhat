@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#F6EFE5">
 <title>今天吃啥</title>
+<meta name="description" content="转盘、签筒、滚轮，随机决定今天吃什么。带今日黄历宜忌。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="今天吃啥">
+<meta property="og:title" content="今天吃啥">
+<meta property="og:description" content="转盘、签筒、滚轮，随机决定今天吃什么。带今日黄历宜忌。">
+<meta property="og:url" content="https://chhchh110-stack.github.io/eatwhat/">
+<meta property="og:image" content="https://chhchh110-stack.github.io/eatwhat/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="今天吃啥">
@@ -13,7 +23,9 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <script>
 if('serviceWorker' in navigator){
-  window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js').catch(function(){}); });
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
 }
 </script>
 
@@ -159,6 +171,10 @@ if('serviceWorker' in navigator){
     letter-spacing:.06em;overflow:hidden;
     transition:transform .62s cubic-bezier(.2,.9,.25,1.25), box-shadow .3s ease;
   }
+  .stick.land{
+    box-shadow:0 0 0 2px var(--accent), 0 10px 22px rgba(80,50,20,.28);
+    background:linear-gradient(180deg,#FFF6E4 0%,#F6E3C2 55%,#E0C79E 100%);
+  }
   .stick.out{
     transform:translateY(-118px) rotate(-9deg) scale(1.06);
     box-shadow:0 10px 22px rgba(80,50,20,.28);
@@ -197,6 +213,7 @@ if('serviceWorker' in navigator){
             mask-image:linear-gradient(to bottom,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
   }
   .strip{will-change:transform}
+  .slot.land{box-shadow:0 0 0 2px var(--accent), 0 16px 34px -24px rgba(70,45,20,.5)}
   .cell{height:112px;display:flex;align-items:center;justify-content:center;padding:0 16px;text-align:center}
   .cell span{
     font-family:"Songti SC","Source Han Serif SC",Georgia,serif;
@@ -280,6 +297,20 @@ if('serviceWorker' in navigator){
 
   /* 筛选 */
   .bubbleWrap{display:flex;flex-wrap:wrap;gap:7px}
+  .blockedLink{
+    margin:16px 0 0;background:none;border:0;padding:6px 0;font-family:inherit;
+    font-size:12px;color:var(--muted);cursor:pointer;letter-spacing:.02em;
+  }
+  .blkTitle{font-size:11.5px;color:var(--muted);margin:12px 0 6px;letter-spacing:.06em}
+  .blkRow{
+    display:flex;align-items:center;gap:10px;padding:9px 11px;margin-bottom:7px;
+    border:1px solid var(--line);background:var(--soft);border-radius:11px;
+  }
+  .blkRow .nm{flex:1;font-family:"Songti SC",serif;font-size:14px;color:var(--ink)}
+  .blkRow button{
+    border:1px solid var(--line);background:var(--card);color:var(--accent);
+    border-radius:8px;height:26px;padding:0 10px;font-size:11.5px;font-family:inherit;cursor:pointer;
+  }
   .bub{
     border:1px solid var(--line);background:var(--soft);color:var(--ink2);
     border-radius:999px;height:31px;padding:0 13px;font-size:12.5px;font-family:inherit;cursor:pointer;
@@ -339,6 +370,15 @@ if('serviceWorker' in navigator){
   }
 
   /* toast */
+  .updatePill{
+    position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 8px);
+    transform:translate(-50%,-160%);z-index:90;
+    background:var(--accent);color:var(--onAccent);border:0;border-radius:999px;
+    height:32px;padding:0 16px;font-size:12.5px;font-family:inherit;cursor:pointer;
+    box-shadow:0 10px 24px -10px rgba(0,0,0,.5);
+    transition:transform .28s cubic-bezier(.2,.9,.3,1);
+  }
+  .updatePill.on{transform:translate(-50%,0)}
   .toast{
     position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,16px);
     background:var(--ink);color:var(--bg);font-size:12.5px;padding:9px 16px;border-radius:999px;
@@ -426,6 +466,7 @@ if('serviceWorker' in navigator){
 <div class="sheet" id="sheetFilter">
   <h3>菜系筛选<span class="grow"></span><button id="filterClear">全不选</button></h3>
   <div class="bubbleWrap" id="catList"></div>
+  <button class="blockedLink" id="openBlocked">已屏蔽 0 道 · 0 类 ›</button>
 </div>
 
 <!-- 历史 -->
@@ -452,6 +493,12 @@ if('serviceWorker' in navigator){
   <p class="ruleText">早 05:00–10:00　午 10:00–15:00<br>晚 15:00–21:00　夜 21:00–05:00<br>按本机时间自动判断，每 30 秒刷新一次；点上面的「早／午／晚／夜」可以手动锁定。</p>
 </div>
 
+<!-- 已屏蔽管理 -->
+<div class="sheet" id="sheetBlocked">
+  <h3>已屏蔽<span class="grow"></span><button id="blockedClose">关闭</button></h3>
+  <div id="blockedBody"></div>
+</div>
+
 <!-- 今日黄历详情 -->
 <div class="sheet" id="sheetAlmanac">
   <h3>今日黄历<span class="grow"></span><button id="almClose">关闭</button></h3>
@@ -471,6 +518,7 @@ if('serviceWorker' in navigator){
   </div>
 </div>
 
+<button class="updatePill" id="updatePill">有新版本 · 点此刷新</button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -10125,7 +10173,7 @@ if('serviceWorker' in navigator){
 
   /* ================= 转盘 ================= */
   var cvs = $('wheelCanvas'), ctx = cvs.getContext('2d');
-  var W = { size:0, rot:-Math.PI/2, spinning:false, sectors:[], drag:false };
+  var W = { size:0, rot:-Math.PI/2, spinning:false, sectors:[], drag:false, winIndex:-1 };
   var POINTER_ANGLE = -Math.PI/2;
 
   function shuffleSectors(){
@@ -10215,6 +10263,20 @@ if('serviceWorker' in navigator){
       ctx.restore();
     }
     ctx.restore();
+
+    // 中奖扇区高亮
+    if(W.winIndex >= 0 && W.winIndex < n){
+      var wa0 = W.rot + W.winIndex*seg, wa1 = wa0 + seg;
+      var acc = (getComputedStyle(document.body).getPropertyValue('--accent') || '#D0451B').trim();
+      ctx.save();
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R,wa0,wa1); ctx.closePath();
+      ctx.fillStyle = 'rgba(255,255,255,.30)';
+      ctx.fill();
+      ctx.strokeStyle = acc; ctx.lineWidth = 4; ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx,cy,R,wa0,wa1);
+      ctx.strokeStyle = acc; ctx.lineWidth = 7; ctx.globalAlpha = .45; ctx.stroke();
+      ctx.restore();
+    }
 
     // 外圈
     ctx.beginPath(); ctx.arc(cx,cy,R,0,Math.PI*2);
@@ -10327,11 +10389,19 @@ if('serviceWorker' in navigator){
 
   function finishWheel(idx){
     var d = W.sectors[idx];
-    W.spinning = false; $('spinBtn').disabled = false;
     $('pointer').classList.add('kick');
     setTimeout(function(){ $('pointer').classList.remove('kick'); }, 160);
     playWin();
-    if(d) showResult(d);
+    if(!d){ W.spinning = false; $('spinBtn').disabled = false; return; }
+    // 先让指针停住的扇区亮一下，再弹结果卡
+    W.winIndex = idx;
+    drawWheel();
+    setTimeout(function(){
+      W.winIndex = -1;
+      drawWheel();
+      W.spinning = false; $('spinBtn').disabled = false;
+      showResult(d);
+    }, 650);
   }
 
   function spinWheel(){
@@ -10345,6 +10415,7 @@ if('serviceWorker' in navigator){
     var target = base + Math.PI*2*turns;
     while(target < W.rot + Math.PI*2*3) target += Math.PI*2;
 
+    W.winIndex = -1;
     W.spinning = true; $('spinBtn').disabled = true;
     var ticks = 0;
     var iv = setInterval(function(){
@@ -10409,12 +10480,15 @@ if('serviceWorker' in navigator){
     }, 700);
 
     setTimeout(function(){
-      W.spinning = false; $('spinBtn').disabled = false;
       playWin();
-      showResult(target);
+      if(chosen) chosen.classList.add('land');
       setTimeout(function(){
-        if(chosen) chosen.classList.remove('out');
-      }, 900);
+        W.spinning = false; $('spinBtn').disabled = false;
+        showResult(target);
+        setTimeout(function(){
+          if(chosen){ chosen.classList.remove('out'); chosen.classList.remove('land'); }
+        }, 900);
+      }, 620);
     }, 1420);
   }
 
@@ -10467,9 +10541,13 @@ if('serviceWorker' in navigator){
         }, function(){
           strip.style.transform = 'translateY('+(-dist)+'px)';
           playWin();
-          W.spinning = false; $('spinBtn').disabled = false;
-          showResult(target);
-          setTimeout(function(){ idleReel(target); }, 420);
+          slot.classList.add('land');
+          setTimeout(function(){
+            slot.classList.remove('land');
+            W.spinning = false; $('spinBtn').disabled = false;
+            showResult(target);
+            setTimeout(function(){ idleReel(target); }, 420);
+          }, 520);
         });
       });
     });
@@ -10565,14 +10643,14 @@ if('serviceWorker' in navigator){
     if(state.removed.indexOf(curResult.n) < 0) state.removed.push(curResult.n);
     save();
     toast('以后不抽「'+curResult.n+'」了');
-    refreshAll();
+    updateBlockedLink(); refreshAll();
   };
   $('rvBanCat').onclick = function(){
     if(!curResult) return;
     if(state.bannedCats.indexOf(curResult.c) < 0) state.bannedCats.push(curResult.c);
     save();
     toast('以后不抽「'+curResult.c+'」类');
-    refreshAll();
+    updateBlockedLink(); refreshAll();
   };
 
   /* ================= 抽屉控制 ================= */
@@ -10618,6 +10696,47 @@ if('serviceWorker' in navigator){
       box.appendChild(b);
     });
   }
+  /* ---- 已屏蔽管理 ---- */
+  function updateBlockedLink(){
+    var el = $('openBlocked');
+    if(el) el.textContent = '已屏蔽 ' + state.removed.length + ' 道 · ' + state.bannedCats.length + ' 类 ›';
+  }
+  function renderBlocked(){
+    var body = $('blockedBody'), parts = [];
+    if(state.removed.length){
+      parts.push('<div class="blkTitle">菜（'+state.removed.length+'）</div>');
+      state.removed.forEach(function(n){
+        parts.push('<div class="blkRow"><span class="nm">'+esc(n)+'</span><button class="blkRestore" data-n="'+esc(n)+'">恢复</button></div>');
+      });
+    }
+    if(state.bannedCats.length){
+      parts.push('<div class="blkTitle">菜系（'+state.bannedCats.length+'）</div>');
+      state.bannedCats.forEach(function(c){
+        parts.push('<div class="blkRow"><span class="nm">'+esc(c)+'</span><button class="blkRestoreCat" data-c="'+esc(c)+'">恢复</button></div>');
+      });
+    }
+    if(!parts.length) parts.push('<div class="empty">没有屏蔽任何菜</div>');
+    body.innerHTML = parts.join('');
+    [].forEach.call(body.querySelectorAll('.blkRestore'), function(b){
+      b.onclick = function(){
+        var n = b.getAttribute('data-n');
+        state.removed = state.removed.filter(function(x){ return x !== n; });
+        save(); renderBlocked(); updateBlockedLink(); refreshAll();
+        toast('已恢复「'+n+'」');
+      };
+    });
+    [].forEach.call(body.querySelectorAll('.blkRestoreCat'), function(b){
+      b.onclick = function(){
+        var c = b.getAttribute('data-c');
+        state.bannedCats = state.bannedCats.filter(function(x){ return x !== c; });
+        save(); renderBlocked(); updateBlockedLink(); refreshAll();
+        toast('已恢复「'+c+'」类');
+      };
+    });
+  }
+  $('openBlocked').onclick = function(){ renderBlocked(); openSheet($('sheetBlocked')); };
+  $('blockedClose').onclick = closeSheets;
+
   $('cuiReset').onclick = function(){
     state.cuisine = '综合'; save(); renderCui(); renderMeta(); refreshAll(); renderDate();
   };
@@ -10959,9 +11078,30 @@ if('serviceWorker' in navigator){
 
   window.__EW = { W:W, state:state, pool:pool };
 
+  /* ================= 版本更新提示 ================= */
+  (function(){
+    var pill = $('updatePill');
+    if(!pill) return;
+    pill.onclick = function(){ location.reload(); };
+    if(!('serviceWorker' in navigator)) return;
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('message', function(e){
+      if(e.data && e.data.type === 'updated' && hadController){
+        pill.classList.add('on');
+      }
+    });
+    navigator.serviceWorker.ready.then(function(reg){
+      setInterval(function(){ reg.update().catch(function(){}); }, 1800000);
+      document.addEventListener('visibilitychange', function(){
+        if(!document.hidden){ reg.update().catch(function(){}); }
+      });
+    }).catch(function(){});
+  })();
+
   /* ================= 启动 ================= */
   applyTheme();
   renderDate();
+  updateBlockedLink();
   renderTodayCard();
   renderToday();
   $('filterBtn').classList.toggle('on', state.cats.length>0);
