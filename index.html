@@ -434,7 +434,7 @@ if('serviceWorker' in navigator){
     </div>
 
     <div class="view" id="viewReel" hidden>
-      <div class="slot"><div class="strip" id="strip"></div></div>
+      <div class="slot" id="slot"><div class="strip" id="strip"></div></div>
     </div>
   </div>
 
@@ -10493,7 +10493,7 @@ if('serviceWorker' in navigator){
   }
 
   /* ================= 滚轮 ================= */
-  var strip = $('strip'), slot = $('slot');
+  var strip = $('strip'), slot = $('slot') || document.querySelector('.slot');
   var ROW = 112;
 
   function cellHTML(d){
