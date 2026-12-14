@@ -822,6 +822,12 @@ if('serviceWorker' in navigator){
   .footClear.arm,.sheet h3 button.arm{
     background:var(--accent);border-color:var(--accent);color:var(--onAccent);
   }
+  /* 确认态必须压过上面 #clearToday / 下面 #histClear 的 ID 选择器，
+     否则朱砂字落在朱砂底上全红看不见字 */
+  #clearToday.arm,#histClear.arm{
+    background:var(--accent);border-color:var(--accent);
+    color:var(--onAccent);opacity:1;font-weight:700;
+  }
   /* 抽屉里“最近抽过”标题旁的清空也做成可点小按钮，不再是灰字 */
   #histClear{
     min-height:32px;padding:0 13px;border-radius:999px;
