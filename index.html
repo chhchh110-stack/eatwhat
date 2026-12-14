@@ -782,6 +782,70 @@ if('serviceWorker' in navigator){
   }
   .shakeHint{z-index:6}
   @media (max-height:720px){ .tube{margin-bottom:24px} }
+
+  /* ============ 底部记录栏：最近抽过 / 清空 显眼化 ============ */
+  /* 原来只有一行 12px 灰色小字，“最近抽过”还藏在抽屉标题里，
+     大家根本不知道有这个功能。改成一条成组的记录栏：
+     左边整块可点进“最近抽过”，右边独立“清空”按钮。 */
+  footer.footBar{
+    display:flex;align-items:stretch;gap:9px;margin:14px 0 0;padding:0;
+  }
+  .footBtn{
+    font-family:inherit;cursor:pointer;border-radius:14px;min-height:48px;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    transition:transform .28s var(--spring),background .25s ease,border-color .25s ease,color .25s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .footBtn:active{transform:scale(.97)}
+  .footMain{
+    flex:1;justify-content:flex-start;text-align:left;padding:7px 14px;
+    background:var(--card);border:1px solid var(--line);color:var(--ink);
+    box-shadow:0 10px 22px -16px rgba(80,50,20,.45);
+  }
+  .footIco{
+    flex:none;width:30px;height:30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--soft);border:1px solid var(--line);color:var(--gold);
+  }
+  .footIco svg{width:16px;height:16px;display:block}
+  .footTxt{display:flex;flex-direction:column;gap:1px;line-height:1.25;min-width:0}
+  .footTxt b{font-size:14.5px;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+  .footTxt small{font-size:11px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+  .footTxt small #todayCount{color:var(--accent);font-weight:700}
+  .footGo{margin-left:auto;flex:none;color:var(--muted);font-size:16px;line-height:1}
+  .footClear{
+    flex:none;padding:0 18px;font-size:13.5px;font-weight:600;letter-spacing:.14em;text-indent:.14em;
+    background:color-mix(in srgb,var(--accent) 8%,var(--card));
+    border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));
+    color:var(--accent);
+  }
+  .footClear.arm,.sheet h3 button.arm{
+    background:var(--accent);border-color:var(--accent);color:var(--onAccent);
+  }
+  /* 抽屉里“最近抽过”标题旁的清空也做成可点小按钮，不再是灰字 */
+  #histClear{
+    min-height:32px;padding:0 13px;border-radius:999px;
+    border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));
+    background:color-mix(in srgb,var(--accent) 8%,var(--card));
+    color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.1em;
+  }
+  /* 矮屏（微信）：记录栏略收高，并从上方间距里找补，保证一屏可见 */
+  @media (max-height:720px){
+    footer.footBar{margin-top:10px}
+    .footBtn{min-height:44px}
+  }
+  @media (max-height:600px){
+    footer.footBar{margin-top:8px;gap:8px}
+    .footBtn{min-height:42px;border-radius:12px}
+    .footMain{padding:5px 12px}
+    .footIco{width:26px;height:26px}
+    .footTxt b{font-size:13.5px}
+    .stage{height:198px}
+  }
+  @media (max-height:560px){
+    .footBtn{min-height:40px}
+    .stage{height:180px}
+  }
 </style>
 </head>
 <body data-theme="warm">
@@ -841,10 +905,13 @@ if('serviceWorker' in navigator){
     <button class="spin" id="spinBtn">抽</button>
   </div>
 
-  <footer>
-    <button class="link" id="historyBtn">今日已吃 <span id="todayCount">0</span></button>
-    <span class="dot">·</span>
-    <button class="link" id="clearToday">清空</button>
+  <footer class="footBar">
+    <button class="footBtn footMain" id="historyBtn" aria-label="查看最近抽过">
+      <span class="footIco" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <span class="footTxt"><b>最近抽过</b><small>今日已吃 <span id="todayCount">0</span> 道</small></span>
+      <span class="footGo" aria-hidden="true">›</span>
+    </button>
+    <button class="footBtn footClear" id="clearToday" aria-label="清空今日已吃记录">清空</button>
   </footer>
 </div>
 
@@ -11877,15 +11944,35 @@ if('serviceWorker' in navigator){
       box.appendChild(row);
     });
   }
+  /* 清空是破坏性操作：第一次点先变成“确认清空？”，3 秒内再点才真清，
+     防误触；不用弹窗，微信里也顺手。 */
+  function armClear(btn, doClear){
+    if(btn.dataset.arm === '1'){
+      btn.dataset.arm = ''; btn.classList.remove('arm'); btn.textContent = '清空';
+      clearTimeout(btn._armT); doClear(); return;
+    }
+    btn.dataset.arm = '1'; btn.classList.add('arm'); btn.textContent = '确认清空？';
+    clearTimeout(btn._armT);
+    btn._armT = setTimeout(function(){
+      btn.dataset.arm = ''; btn.classList.remove('arm'); btn.textContent = '清空';
+    }, 3000);
+  }
   $('histClear').onclick = function(){
-    state.recent = []; save(); renderHist(); toast('已清空历史');
+    if(!state.recent.length){ toast('还没抽过，没什么可清的'); return; }
+    armClear(this, function(){
+      state.recent = []; save(); renderHist(); toast('已清空历史');
+    });
   };
 
   /* ================= 今日 ================= */
   function renderToday(){ $('todayCount').textContent = state.today.picks.length; }
   $('clearToday').onclick = function(){
-    ensureToday(); state.today.picks = []; save(); renderToday();
-    refreshAll(); toast('已清空今日记录');
+    ensureToday();
+    if(!state.today.picks.length){ toast('今日还没吃，没什么可清的'); return; }
+    armClear(this, function(){
+      state.today.picks = []; save(); renderToday();
+      refreshAll(); toast('已清空今日记录');
+    });
   };
 
   /* ================= 加菜 ================= */
