@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#F6EFE5">
 <title>今天吃啥</title>
-<meta name="description" content="转盘、签筒、滚轮，随机决定今天吃什么。带今日黄历宜忌。">
+<meta name="description" content="转盘、签筒，随机决定今天吃什么。带今日黄历宜忌。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="今天吃啥">
 <meta property="og:title" content="今天吃啥">
-<meta property="og:description" content="转盘、签筒、滚轮，随机决定今天吃什么。带今日黄历宜忌。">
+<meta property="og:description" content="转盘、签筒，随机决定今天吃什么。带今日黄历宜忌。">
 <meta property="og:url" content="https://chhchh110-stack.github.io/eatwhat/">
 <meta property="og:image" content="https://chhchh110-stack.github.io/eatwhat/share.png">
 <meta property="og:image:width" content="1200">
@@ -35,28 +35,28 @@ if('serviceWorker' in navigator){
 
   /* ============ 四套主题 ============ */
   body[data-theme="warm"]{
-    --bg:#F6EFE5; --bg2:#EFE3D3; --card:#FFFCF7; --ink:#241C16; --ink2:#4A3B2E;
-    --muted:#94826F; --line:#E6D9C8; --accent:#D0451B; --onAccent:#FFF7F1;
-    --soft:#F7E9D8; --gold:#BF8A45;
-    --w1:#F0CFA6; --w2:#E3AE79; --w3:#F7E3C6; --w4:#D89A64; --w5:#F2D6BC; --w6:#C98B57;
+    --bg:#F4EDDF; --bg2:#EDE2CC; --card:#FBF6EA; --ink:#2B2118; --ink2:#57463A;
+    --muted:#9A8874; --line:#E2D5BC; --accent:#B23A24; --onAccent:#FBF3E4;
+    --soft:#EFE5D0; --gold:#A97F3F;
+    --w1:#EFE3CB; --w2:#E5D2AC; --w3:#F3EAD6; --w4:#DCC096; --w5:#EADBBE; --w6:#D2B586;
   }
   body[data-theme="ink"]{
-    --bg:#15120E; --bg2:#221B14; --card:#211C15; --ink:#F2E8DA; --ink2:#CDBFAD;
-    --muted:#94836F; --line:#3A2F23; --accent:#D4693C; --onAccent:#1A130D;
-    --soft:#2A221A; --gold:#C69A55;
-    --w1:#6B4B2E; --w2:#8A6136; --w3:#4E3A26; --w4:#A87540; --w5:#5C4430; --w6:#946A3C;
+    --bg:#171310; --bg2:#1F1A15; --card:#211B16; --ink:#EDE2CE; --ink2:#C4B294;
+    --muted:#8A7A63; --line:#382E24; --accent:#C4553A; --onAccent:#F7EBD8;
+    --soft:#2A221B; --gold:#B08D4E;
+    --w1:#3A2E22; --w2:#463827; --w3:#33291E; --w4:#52402C; --w5:#3F3226; --w6:#5C4832;
   }
   body[data-theme="celadon"]{
-    --bg:#E9F0E9; --bg2:#DCE7DC; --card:#FAFCF8; --ink:#1C2A22; --ink2:#3C4E42;
-    --muted:#7C8E80; --line:#CBDACB; --accent:#3D7B5A; --onAccent:#F5FBF6;
-    --soft:#E4EFE4; --gold:#9C8A4A;
-    --w1:#CFE3CF; --w2:#A9CBB0; --w3:#DFEEDE; --w4:#8FBC9C; --w5:#C3DCC7; --w6:#7FAE93;
+    --bg:#E7EDE3; --bg2:#DCE5D6; --card:#F5F7EF; --ink:#22302A; --ink2:#47584E;
+    --muted:#85937F; --line:#CBD6BF; --accent:#8E3B28; --onAccent:#FAF2E2;
+    --soft:#E3EBDB; --gold:#96803F;
+    --w1:#DFE9D8; --w2:#CBDCC2; --w3:#EAF0E2; --w4:#BCCFB2; --w5:#D6E3CC; --w6:#AEC4A2;
   }
   body[data-theme="cinnabar"]{
-    --bg:#F5E8DC; --bg2:#EBD6C5; --card:#FFFAF4; --ink:#2B1611; --ink2:#54291F;
-    --muted:#9C7767; --line:#E7D0BF; --accent:#A62E24; --onAccent:#FFF6F1;
-    --soft:#F6DFD3; --gold:#B08330;
-    --w1:#F3C9AF; --w2:#DE9A6E; --w3:#F8DCC8; --w4:#C9724A; --w5:#EFC3A6; --w6:#B95A38;
+    --bg:#F2E7D8; --bg2:#EAD9C2; --card:#FAF2E4; --ink:#2E1B14; --ink2:#5C4234;
+    --muted:#A08066; --line:#E0CDB2; --accent:#9E2F22; --onAccent:#FAF0DC;
+    --soft:#EDDEC6; --gold:#9C742F;
+    --w1:#EFDCC0; --w2:#E3C6A2; --w3:#F4E6CE; --w4:#D8B28C; --w5:#E9D2B2; --w6:#CCA67E;
   }
 
   body{
@@ -386,6 +386,319 @@ if('serviceWorker' in navigator){
     overflow:hidden;text-overflow:ellipsis;
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ============ Muse 版增强 ============ */
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.18 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");}
+  .wrap{position:relative;z-index:1}
+  h1{font-family:"STKaiti","KaiTi","Songti SC","Source Han Serif SC",serif;font-size:23px;letter-spacing:.1em}
+  .museBadge{display:inline-block;vertical-align:3px;margin-left:8px;padding:2px 8px;border-radius:999px;
+    background:var(--accent);color:var(--onAccent);font-size:10.5px;font-weight:600;letter-spacing:.08em;
+    font-family:-apple-system,"PingFang SC",sans-serif;box-shadow:0 3px 8px -3px var(--accent)}
+  button{transition:transform .12s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+  button:active{transform:scale(.94)}
+  .spin{animation:spinBreath 2.6s ease-in-out infinite}
+  @keyframes spinBreath{0%,100%{box-shadow:0 10px 22px -10px color-mix(in srgb,var(--accent) 70%,transparent),inset 0 -2px 0 rgba(0,0,0,.16)}
+    50%{box-shadow:0 12px 30px -8px color-mix(in srgb,var(--accent) 90%,transparent),0 0 0 7px color-mix(in srgb,var(--accent) 14%,transparent),inset 0 -2px 0 rgba(0,0,0,.16)}}
+  .spin[disabled]{animation:none}
+  .pointer{transform-origin:50% 0}
+  .pointer.kick{transform:translateX(-50%) translateY(-3px) rotate(-16deg)}
+  /* 签筒：光晕 + 摇晃 + 签子窜动 */
+  .tubeGlow{position:absolute;left:50%;top:50%;width:280px;height:280px;border-radius:50%;
+    transform:translate(-50%,-54%) scale(.6);pointer-events:none;opacity:0;transition:opacity .5s ease,transform .5s ease;
+    background:radial-gradient(circle,color-mix(in srgb,var(--gold) 42%,transparent) 0%,transparent 66%)}
+  .tubeGlow.on{opacity:1;transform:translate(-50%,-54%) scale(1)}
+  .tube.shake{animation:tubeShake2 1.15s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes tubeShake2{
+    0%,100%{transform:rotate(0) translateY(0)}
+    8%{transform:rotate(-7deg) translateY(-3px)}16%{transform:rotate(6deg) translateY(2px)}
+    24%{transform:rotate(-8deg) translateY(-4px)}32%{transform:rotate(7deg) translateY(1px)}
+    42%{transform:rotate(-6deg) translateY(-3px)}52%{transform:rotate(5deg) translateY(2px)}
+    62%{transform:rotate(-5deg) translateY(-2px)}72%{transform:rotate(4deg) translateY(1px)}
+    82%{transform:rotate(-3deg)}92%{transform:rotate(2deg)}}
+  .sticks{perspective:520px}
+  .stick{transform:rotate(var(--r,0deg));transform-origin:50% 100%;
+    background:linear-gradient(90deg,#E7D3AC 0%,#FBF1DF 30%,#F3E2C2 70%,#D9C4A0 100%)}
+  .stick::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;border-radius:3px 3px 0 0;
+    background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#7a2a12));opacity:.85}
+  .sticks.rattling .stick{animation:stickRattle .34s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+  @keyframes stickRattle{
+    from{transform:rotate(calc(var(--r,0deg) - 3.5deg)) translateY(2px)}
+    to{transform:rotate(calc(var(--r,0deg) + 3.5deg)) translateY(calc(-1 * var(--amp,14px)))}}
+  .stick.peek{transition:transform .68s cubic-bezier(.25,.8,.3,1.08),box-shadow .4s ease;
+    transform:translateY(-40px) rotate(calc(var(--r,0deg) * .4)) scale(1.04);z-index:6;
+    box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 75%,transparent),0 14px 26px rgba(80,50,20,.3)}
+  .stick.out{transition:transform .62s cubic-bezier(.2,.85,.3,1.12),box-shadow .3s ease;
+    transform:translateY(-142px) rotate(-7deg) scale(1.22);z-index:7}
+  .stick.flip{animation:stickFlip .78s cubic-bezier(.3,.7,.3,1) both}
+  @keyframes stickFlip{
+    0%{transform:translateY(-142px) rotate(-7deg) rotateY(0deg) scale(1.22)}
+    45%{transform:translateY(-158px) rotate(-3deg) rotateY(88deg) scale(1.3)}
+    55%{transform:translateY(-158px) rotate(-3deg) rotateY(92deg) scale(1.3)}
+    100%{transform:translateY(-146px) rotate(-5deg) rotateY(360deg) scale(1.26)}}
+  .stick.land{box-shadow:0 0 0 2px var(--accent),0 0 26px color-mix(in srgb,var(--gold) 65%,transparent),0 14px 28px rgba(80,50,20,.32)}
+  /* 滚轮速度模糊 */
+  .strip{transition:filter .18s ease}
+  .strip.fast{filter:blur(2.6px)}
+  .strip.mid{filter:blur(1.1px)}
+  .slot.land{animation:slotLand .5s cubic-bezier(.2,1.4,.3,1)}
+  @keyframes slotLand{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+  /* 结果揭晓 */
+  .resultSheet{box-shadow:0 -18px 60px -18px color-mix(in srgb,var(--gold) 55%,transparent)}
+  .resultSheet .rvName{animation:rvPop .55s cubic-bezier(.18,1.35,.3,1) both}
+  @keyframes rvPop{0%{opacity:0;transform:translateY(16px) scale(.8)}60%{opacity:1;transform:translateY(-3px) scale(1.05)}100%{opacity:1;transform:none}}
+  .rvEmoji{display:block;font-size:44px;line-height:1;margin:0 0 6px;animation:rvPop .55s cubic-bezier(.18,1.35,.3,1) both}
+  @media (prefers-reduced-motion:reduce){
+    .tube.shake,.sticks.rattling .stick,.spin{animation:none!important}
+  }
+
+  /* ============ Muse 版重做：新中式温暖食堂 ============ */
+  :root{ --spring:cubic-bezier(.34,1.4,.4,1); --easeOut:cubic-bezier(.22,.9,.28,1); }
+  body{
+    background:
+      radial-gradient(130% 90% at 50% -12%, var(--bg2) 0%, var(--bg) 58%);
+    padding:calc(env(safe-area-inset-top) + 14px) 22px calc(env(safe-area-inset-bottom) + 16px);
+  }
+  body::before{opacity:.34}
+  .wrap{max-width:400px}
+  /* 顶栏：大标题 + 朱砂小印 */
+  header{align-items:center}
+  h1{font-size:27px;font-weight:700;letter-spacing:.14em;line-height:1.1}
+  .museBadge{
+    vertical-align:6px;margin-left:10px;padding:3px 7px;border-radius:4px;
+    background:var(--accent);color:var(--onAccent);font-size:10px;font-weight:600;
+    letter-spacing:.14em;box-shadow:none;transform:rotate(-2deg);
+  }
+  .sub{font-size:11.5px;letter-spacing:.14em;margin:10px 0 0;color:var(--muted)}
+  .icobtn{
+    height:32px;padding:0 13px;font-size:12px;letter-spacing:.1em;
+    background:transparent;border-color:var(--line);color:var(--ink2);border-radius:999px;
+    transition:transform .28s var(--spring),background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .icobtn:active{transform:scale(.9)}
+  /* 黄历：细线分隔的安静一行 */
+  .tc{margin:16px 0 0;padding:13px 2px 13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tcTop{font-size:13.5px;gap:9px}
+  .tcTop b{font-family:"Songti SC","Source Han Serif SC",serif;font-weight:600;letter-spacing:.06em}
+  .k{width:21px;height:21px;border-radius:4px;font-size:11px;font-family:"Songti SC",serif}
+  .tcLine{font-size:11px;margin-top:6px;letter-spacing:.08em;color:var(--muted)}
+  /* 玩法切换：分段控件 */
+  .modes{
+    margin:18px auto 0;padding:4px;gap:2px;width:fit-content;
+    background:color-mix(in srgb,var(--ink) 6%,transparent);
+    border:1px solid var(--line);border-radius:999px;
+  }
+  .mode{
+    border:0;background:transparent;height:36px;padding:0 30px;font-size:13px;
+    letter-spacing:.18em;text-indent:.18em;color:var(--muted);border-radius:999px;
+    transition:transform .3s var(--spring),background .3s ease,color .3s ease,box-shadow .3s ease;
+  }
+  .mode.on{background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(70,45,20,.14),0 0 0 1px var(--line)}
+  .mode:active{transform:scale(.92)}
+  /* 舞台留白 */
+  .stage{height:316px;margin:8px 0 0}
+  .view{transition:opacity .32s ease,transform .38s var(--easeOut)}
+  /* 转盘指针：朱砂小签 */
+  .pointer{
+    border-left-width:8px;border-right-width:8px;border-top-width:15px;
+    filter:drop-shadow(0 3px 4px rgba(90,40,20,.3));
+    transition:transform .16s var(--spring);
+  }
+  .pointer.kick{transform:translateX(-50%) translateY(-2px) rotate(-13deg)}
+  /* 签筒：哑光竹筒 + 细红绳 */
+  .tube{width:158px;height:270px}
+  .tubeBody{
+    border-radius:6px 6px 16px 16px;
+    background:
+      linear-gradient(180deg,transparent 0 34px,var(--accent) 34px 37px,transparent 37px),
+      repeating-linear-gradient(90deg,rgba(90,60,30,.07) 0 1px,transparent 1px 11px),
+      linear-gradient(180deg,#DFC096 0%,#CDA873 58%,#B9905C 100%);
+    border-color:rgba(110,80,45,.32);
+    box-shadow:inset 0 2px 5px rgba(255,248,230,.5),inset 0 -14px 24px rgba(90,60,25,.26),0 18px 30px -18px rgba(80,50,20,.55);
+  }
+  .tubeBody::after{font-size:30px;color:rgba(255,248,235,.6);letter-spacing:.2em;text-indent:.2em}
+  .tubeRim{border-radius:7px;background:linear-gradient(180deg,#EED9B4,#D6BA8C 60%,#BE9E6C)}
+  .stick{
+    width:16px;border-radius:2px 2px 1px 1px;
+    font-size:10px;color:#5A4230;letter-spacing:.1em;padding-top:13px;
+    box-shadow:0 1px 3px rgba(80,50,20,.14);
+  }
+  .stick::before{height:7px;border-radius:2px 2px 0 0;opacity:.9}
+  .tubeGlow{background:radial-gradient(circle,color-mix(in srgb,var(--gold) 30%,transparent) 0%,transparent 64%)}
+  .shakeHint{font-size:11px;letter-spacing:.12em;padding:10px 14px}
+  /* 滚轮：菜单卡 */
+  .slot{
+    height:118px;border-radius:18px;background:var(--card);
+    box-shadow:0 1px 2px rgba(70,45,20,.04),0 24px 44px -28px rgba(70,45,20,.45);
+  }
+  .slot::before,.slot::after{
+    content:"";position:absolute;left:22px;right:22px;height:1px;background:var(--line);z-index:2;
+  }
+  .slot::before{top:14px}.slot::after{bottom:14px}
+  .cell{height:118px}
+  .cell span{font-size:33px;letter-spacing:.06em;font-weight:600}
+  .cell small{font-size:11px;letter-spacing:.24em;text-indent:.24em;margin-top:6px}
+  /* 餐别 chips */
+  .controls{margin:16px 0 0;gap:12px}
+  .chips{gap:7px}
+  .chip{
+    height:34px;padding:0 15px;font-size:13px;letter-spacing:.14em;text-indent:.14em;
+    background:transparent;border-color:var(--line);color:var(--ink2);
+    transition:transform .28s var(--spring),background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .chip:active{transform:scale(.9)}
+  .filterBtn{
+    height:34px;padding:0 13px;font-size:12.5px;letter-spacing:.1em;
+    transition:transform .28s var(--spring),background .25s ease,color .25s ease;
+  }
+  .filterBtn:active{transform:scale(.9)}
+  /* 抽：朱砂印章 */
+  .spinRow{margin:20px 0 0}
+  .spin{
+    width:72px;height:72px;font-size:21px;letter-spacing:.16em;text-indent:.16em;
+    background:radial-gradient(115% 115% at 32% 24%,color-mix(in srgb,var(--accent) 88%,#fff) 0%,var(--accent) 58%,color-mix(in srgb,var(--accent) 82%,#3a0f06) 100%);
+    box-shadow:0 16px 30px -12px color-mix(in srgb,var(--accent) 75%,transparent),inset 0 1px 0 rgba(255,240,220,.35),inset 0 -3px 6px rgba(60,10,0,.28);
+    transition:transform .32s var(--spring),opacity .25s ease,box-shadow .3s ease;
+    animation:none;
+  }
+  .spin::before{
+    content:"";position:absolute;inset:6px;border-radius:50%;
+    border:1px solid color-mix(in srgb,var(--onAccent) 55%,transparent);pointer-events:none;
+  }
+  .spin:active{transform:scale(.88)}
+  .spin[disabled]{opacity:.45}
+  footer{margin:16px 0 0;gap:16px}
+  .link{font-size:12px;letter-spacing:.12em;padding:6px 2px;transition:color .25s ease,transform .28s var(--spring)}
+  .link:active{transform:scale(.92)}
+  /* 抽屉与结果签纸 */
+  .scrim{background:rgba(34,24,14,.44);transition:opacity .3s ease}
+  .sheet{
+    border-radius:24px 24px 0 0;padding:20px 22px calc(env(safe-area-inset-bottom) + 22px);
+    transition:transform .44s var(--spring),visibility 0s .44s;
+    box-shadow:0 -24px 60px -24px rgba(50,30,10,.45);
+  }
+  .sheet.open{transition:transform .44s var(--spring),visibility 0s 0s}
+  .sheet::before{
+    content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);
+    width:38px;height:4px;border-radius:99px;background:var(--line);
+  }
+  .sheet h3{font-family:"Songti SC",serif;font-size:15px;letter-spacing:.16em;margin:6px 0 16px}
+  .resultSheet{
+    text-align:center;padding-top:30px;
+    background:
+      linear-gradient(180deg,color-mix(in srgb,var(--gold) 9%,transparent),transparent 130px),
+      var(--card);
+    box-shadow:0 -24px 70px -22px color-mix(in srgb,var(--gold) 45%,transparent);
+  }
+  .resultSheet::after{
+    content:"";position:absolute;left:26px;right:26px;top:52px;height:1px;background:var(--line);
+  }
+  .resultSheet .rvLabel{font-size:11px;letter-spacing:.42em;text-indent:.42em;margin:0 0 14px;color:var(--accent)}
+  .rvEmoji{font-size:40px;margin:0 0 10px;animation:rvSettle .6s var(--spring) both}
+  .resultSheet .rvName{font-size:40px;letter-spacing:.08em;font-weight:700;animation:rvSettle .6s var(--spring) both}
+  @keyframes rvSettle{0%{opacity:0;transform:translateY(14px) scale(.92)}55%{opacity:1;transform:translateY(-2px) scale(1.02)}100%{opacity:1;transform:none}}
+  .resultSheet .rvCat{font-size:12px;letter-spacing:.3em;text-indent:.3em;margin:12px 0 0}
+  .rvActs{margin:24px 0 0;gap:9px}
+  .actBtn{
+    height:38px;padding:0 16px;font-size:13px;letter-spacing:.08em;background:transparent;
+    transition:transform .28s var(--spring),background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .actBtn:active{transform:scale(.91)}
+  .actPrimary{height:46px;padding:0 30px;font-size:14.5px;letter-spacing:.14em;text-indent:.14em;
+    box-shadow:0 12px 24px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
+  .bub{height:35px;padding:0 15px;font-size:13px;background:transparent;
+    transition:transform .28s var(--spring),background .25s ease,color .25s ease}
+  .bub:active{transform:scale(.91)}
+  .histItem,.blkRow{border-radius:14px;background:transparent;padding:11px 13px}
+  .themeOpt{border-radius:16px;transition:transform .28s var(--spring)}
+  .themeOpt:active{transform:scale(.94)}
+  .swatch{height:56px;border-radius:12px}
+  .addRow input,.addRow select{height:42px;border-radius:12px}
+  .addRow button{height:42px;border-radius:12px;padding:0 18px;letter-spacing:.1em}
+  .toast{transition:opacity .3s ease,transform .38s var(--spring);letter-spacing:.06em;padding:10px 18px}
+  button{transition:transform .28s var(--spring),background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+  button:active{transform:scale(.93)}
+  .spin:active{transform:scale(.88)}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  }
+
+
+  /* ============ 结果分享卡（今日食签） ============ */
+  .resultSheet{max-height:94dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:26px}
+  .resultSheet::after{display:none}
+  .shareWrap{position:relative;width:min(73vw,308px);margin:2px auto 0;perspective:900px}
+  .shareCard{
+    position:relative;border-radius:18px;overflow:hidden;
+    box-shadow:0 26px 50px -18px rgba(60,35,10,.45),0 4px 14px rgba(60,35,10,.16);
+    transform-origin:50% 0;animation:cardDrop .85s cubic-bezier(.22,1.18,.32,1) both;
+    -webkit-touch-callout:default;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  }
+  @keyframes cardDrop{
+    0%{opacity:0;transform:translateY(-46px) rotateX(38deg) rotate(-2.4deg) scale(.94)}
+    55%{opacity:1;transform:translateY(6px) rotateX(-4deg) rotate(.8deg) scale(1.005)}
+    78%{transform:translateY(-2px) rotateX(1.5deg) rotate(-.3deg)}
+    100%{opacity:1;transform:none}
+  }
+  .shareCard.wiggle{animation:cardWiggle .55s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes cardWiggle{
+    0%,100%{transform:none}18%{transform:rotate(-2.6deg) translateX(-4px)}
+    38%{transform:rotate(2.2deg) translateX(4px)}58%{transform:rotate(-1.4deg)}
+    78%{transform:rotate(.8deg)}
+  }
+  .shareCard img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;-webkit-touch-callout:default}
+  .steam{position:absolute;left:50%;top:41%;width:0;height:0;pointer-events:none}
+  .steam i{
+    position:absolute;bottom:0;width:7px;height:44px;border-radius:99px;opacity:0;
+    background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--gold) 55%,#fff),transparent);
+    filter:blur(3px);animation:steamRise 2.6s ease-in-out infinite;
+  }
+  .steam i:nth-child(1){left:-34px;animation-delay:0s}
+  .steam i:nth-child(2){left:-3px;height:56px;animation-delay:.85s}
+  .steam i:nth-child(3){left:28px;animation-delay:1.7s}
+  @keyframes steamRise{
+    0%{opacity:0;transform:translateY(10px) translateX(0) scaleY(.7)}
+    35%{opacity:.75}
+    100%{opacity:0;transform:translateY(-34px) translateX(6px) scaleY(1.15)}
+  }
+  .stampMark{
+    position:absolute;right:13px;bottom:15%;padding:7px 10px 8px;border:3px solid var(--accent);
+    border-radius:8px;color:var(--accent);font-family:"Songti SC","Source Han Serif SC",serif;
+    font-size:19px;font-weight:800;letter-spacing:.14em;text-indent:.14em;line-height:1;
+    transform:rotate(-11deg) scale(2.4);opacity:0;pointer-events:none;
+    background:color-mix(in srgb,var(--accent) 7%,transparent);
+    mix-blend-mode:multiply;
+  }
+  .stampMark.on{animation:stampDown .38s cubic-bezier(.2,1.6,.35,1) both}
+  .stampMark.on.hide{transition:opacity .25s ease;opacity:0!important}
+  @keyframes stampDown{
+    0%{opacity:0;transform:rotate(-11deg) scale(2.4)}
+    62%{opacity:1;transform:rotate(-11deg) scale(.94)}
+    100%{opacity:.94;transform:rotate(-11deg) scale(1)}
+  }
+  .shareHint{font-size:11px;color:var(--muted);letter-spacing:.14em;margin:11px 0 0}
+  .rvSave{
+    display:block;width:min(73vw,308px);height:50px;margin:13px auto 0;border:0;border-radius:999px;
+    background:var(--accent);color:var(--onAccent);font-family:inherit;font-size:15.5px;
+    letter-spacing:.18em;text-indent:.18em;cursor:pointer;
+    box-shadow:0 14px 26px -12px color-mix(in srgb,var(--accent) 85%,transparent);
+  }
+  .rvSave:active{transform:scale(.96)}
+  .rvSave[disabled]{opacity:.55}
+  .resultSheet .rvActs{margin-top:13px}
+  .resultSheet .rvName,.resultSheet .rvCat{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* 修正：顶栏不换行、主按钮底色、标题一行 */
+  h1{white-space:nowrap}
+  header .icobtn{white-space:nowrap;flex:none;letter-spacing:.06em}
+  .actBtn.actPrimary{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+  .mode,.chip{white-space:nowrap}
+
+  h1{font-size:24px;letter-spacing:.1em}
+  .museBadge{margin-left:7px;padding:2px 6px}
+  header{gap:6px}
+  header .icobtn{padding:0 10px;height:30px}
 </style>
 </head>
 <body data-theme="warm">
@@ -396,6 +709,7 @@ if('serviceWorker' in navigator){
     </div>
     <div class="grow"></div>
     <button class="icobtn" id="soundBtn">声音</button>
+    <button class="icobtn" id="bgmBtn">音乐</button>
     <button class="icobtn" id="themeBtn">配色</button>
     <button class="icobtn" id="addBtn">＋</button>
   </header>
@@ -414,7 +728,6 @@ if('serviceWorker' in navigator){
   <div class="modes" id="modes">
     <button class="mode on" data-m="wheel">转盘</button>
     <button class="mode" data-m="tube">签筒</button>
-    <button class="mode" data-m="reel">滚轮</button>
   </div>
 
   <div class="stage">
@@ -424,6 +737,7 @@ if('serviceWorker' in navigator){
     </div>
 
     <div class="view" id="viewTube" hidden>
+      <div class="tubeGlow" id="tubeGlow"></div>
       <div class="tube" id="tube">
         <div class="sticks" id="sticks"></div>
         <div class="tubeRim"></div>
@@ -433,9 +747,6 @@ if('serviceWorker' in navigator){
       <button class="shakeHint" id="shakeHint">摇一摇也能抽 · 点此开启</button>
     </div>
 
-    <div class="view" id="viewReel" hidden>
-      <div class="slot" id="slot"><div class="strip" id="strip"></div></div>
-    </div>
   </div>
 
   <div class="controls">
@@ -510,6 +821,15 @@ if('serviceWorker' in navigator){
   <p class="rvLabel">今天就吃</p>
   <h2 class="rvName" id="rvName">—</h2>
   <p class="rvCat" id="rvCat">—</p>
+  <div class="shareWrap">
+    <div class="shareCard" id="shareCard" title="双击盖章">
+      <img id="shareImg" alt="今日食签分享卡">
+      <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="stampMark" id="stampMark">就它了</span>
+    </div>
+  </div>
+  <p class="shareHint">双击卡片盖个章 · 长按图片也能保存</p>
+  <button class="rvSave" id="rvSave">保存食签</button>
   <div class="rvActs">
     <button class="actBtn actPrimary" id="rvAgain">再来一次</button>
     <button class="actBtn" id="rvFav">收藏</button>
@@ -9980,7 +10300,7 @@ if('serviceWorker' in navigator){
   /* ================= 状态 ================= */
   var state = {
     custom:[], removed:[], bannedCats:[], fav:[],
-    mute:false, theme:'warm', mode:'wheel', cats:[], cuisine:'综合', mealAuto:true,
+    mute:false, bgm:false, theme:'warm', mode:'wheel', cats:[], cuisine:'综合', mealAuto:true,
     today:{date:'',picks:[]}, recent:[]
   };
 
@@ -9994,10 +10314,11 @@ if('serviceWorker' in navigator){
         if(Array.isArray(o[k])) state[k] = o[k];
       });
       if(typeof o.mute === 'boolean') state.mute = o.mute;
+      if(typeof o.bgm === 'boolean') state.bgm = o.bgm;
       if(typeof o.cuisine === 'string') state.cuisine = o.cuisine;
       if(typeof o.mealAuto === 'boolean') state.mealAuto = o.mealAuto;
       if(typeof o.theme === 'string' && ['warm','ink','celadon','cinnabar'].indexOf(o.theme)>=0) state.theme = o.theme;
-      if(typeof o.mode === 'string' && ['wheel','tube','reel'].indexOf(o.mode)>=0) state.mode = o.mode;
+      if(typeof o.mode === 'string' && ['wheel','tube'].indexOf(o.mode)>=0) state.mode = o.mode;
       if(o.today && typeof o.today === 'object'){
         state.today = { date:o.today.date||'', picks:Array.isArray(o.today.picks)?o.today.picks.slice():[] };
       }
@@ -10049,56 +10370,310 @@ if('serviceWorker' in navigator){
     toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1800);
   }
 
-  /* ---- 音效 ---- */
-  var actx = null;
+  /* ---- 声音（Muse 版重做：真实器物物理建模，无电子音） ----
+     原理：一切声音都由“敲击瞬态噪声 + 物体共振衰减”构成，
+     像真实竹木纸器被敲响，而不是振荡器发出的电子音。
+     - 竹签/木片：短噪声瞬态 + 高频木质共振峰，随机音高力度
+     - 木鱼：低频木腔共鸣（基频快速下滑 + 谐波衰减）+ 敲击噪声
+     - 小锣：非谐泛音列长衰减 + 轻微拍频，金属感来自泛音结构
+     - 纸声：带通滤波噪声扫频，模拟纸张摩擦
+     - 陶瓷：高频纯共振长衰减，极轻
+     另加一条生成的短混响（房间反射），让声音有空间感。 */
+  var actx = null, noiseBuf = null, masterBus = null;
+  function ensureCtx(){
+    if(!actx){
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      /* 主总线：轻压缩防爆音 + 干/湿混响 */
+      var comp = actx.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.ratio.value = 6;
+      comp.connect(actx.destination);
+      var dry = actx.createGain(); dry.gain.value = 0.92; dry.connect(comp);
+      var verb = actx.createConvolver();
+      var len = Math.floor(actx.sampleRate * 0.9);
+      var ir = actx.createBuffer(2, len, actx.sampleRate);
+      for(var c=0;c<2;c++){
+        var d = ir.getChannelData(c);
+        for(var i=0;i<len;i++){
+          var decay = Math.pow(1 - i/len, 2.6);
+          d[i] = (Math.random()*2-1) * decay * 0.5;
+        }
+      }
+      verb.buffer = ir;
+      var wet = actx.createGain(); wet.gain.value = 0.16;
+      verb.connect(wet); wet.connect(comp);
+      masterBus = { dry:dry, verb:verb };
+      /* 粉红化噪声缓冲：低频更厚，听感接近真实摩擦/敲击 */
+      noiseBuf = actx.createBuffer(1, actx.sampleRate * 1.2, actx.sampleRate);
+      var ch = noiseBuf.getChannelData(0), last = 0;
+      for(var j=0;j<ch.length;j++){
+        var white = Math.random()*2-1;
+        last = last*0.72 + white*0.28;
+        ch[j] = last * 2.4;
+      }
+    }
+    if(actx.state === 'suspended' && actx.resume) actx.resume();
+    return actx;
+  }
+  function buzz(pat){ try{ if(navigator.vibrate) navigator.vibrate(pat); }catch(e){} }
+  function out(node){ node.connect(masterBus.dry); node.connect(masterBus.verb); }
+
+  /* 一次敲击的噪声瞬态：bandpass 决定材质（竹高、木中、纸宽） */
+  function knockNoise(t0, dur, gain, freq, q){
+    var ac = actx, src = ac.createBufferSource();
+    src.buffer = noiseBuf;
+    src.playbackRate.value = 0.85 + Math.random()*0.4;
+    src.loop = true;
+    var f = ac.createBiquadFilter(); f.type='bandpass';
+    f.frequency.value = freq; f.Q.value = q;
+    var g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(gain, t0 + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); out(g);
+    src.start(t0, Math.random()*0.6); src.stop(t0 + dur + 0.05);
+  }
+  /* 物体共振：一组衰减正弦分音（这是物理共振，不是旋律音） */
+  function resonate(t0, partials, gain){
+    var ac = actx;
+    partials.forEach(function(p){
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(p[0], t0);
+      if(p[3]) o.frequency.exponentialRampToValueAtTime(p[0]*p[3], t0 + p[1]);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain * p[2], t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[1]);
+      o.connect(g); out(g);
+      o.start(t0); o.stop(t0 + p[1] + 0.05);
+    });
+  }
+  /* 竹签/木片敲击：每根签音高力度都不同 */
+  function bambooTap(when, strength){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime + (when||0);
+      var base = 2100 + Math.random()*1500;           /* 竹子共振区 */
+      var s = (strength||1) * (0.7 + Math.random()*0.6);
+      knockNoise(t0, 0.045, 0.16*s, base*1.4, 7);
+      resonate(t0, [[base,0.07,0.5],[base*2.76,0.04,0.22],[base*5.4,0.02,0.08]], 0.11*s);
+    }catch(e){}
+  }
+  /* 通用轻敲（按钮/切换）：指节叩木桌 */
   function beep(freq, dur, gain){
     if(state.mute) return;
     try{
-      if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-      var o = actx.createOscillator(), g = actx.createGain();
-      o.type='triangle'; o.frequency.value=freq;
-      g.gain.setValueAtTime(gain||0.05, actx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+(dur||0.05));
-      o.connect(g); g.connect(actx.destination);
-      o.start(); o.stop(actx.currentTime+(dur||0.05));
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      var base = 700 + (freq||600)*0.55 + Math.random()*60;
+      knockNoise(t0, 0.05, 0.10, base*2.2, 6);
+      resonate(t0, [[base,0.09,0.6,0.86],[base*3.1,0.04,0.18]], 0.07);
+    }catch(e){}
+  }
+  /* ===== 三种玩法，三套完全独立的声音（不共用 tick） =====
+     转盘=机械棘轮硬哒哒；签筒=竹签哗啦+筒身空腔；滚轮=纸牌翻动唰声。 */
+
+  /* 【转盘】棘轮拨齿：极短、干脆、硬质。单声、无簇、无竹签随机音高。
+     clarity 0..1：转得快时糊成一片（轻），减速后单声越来越清晰响亮。 */
+  function ratchetTick(clarity){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      var c = Math.max(0, Math.min(1, clarity == null ? 0.5 : clarity));
+      var vol = 0.35 + c*0.85;
+      /* 齿尖刮过指针的硬瞬态：高频、极短、宽带，不带共振尾巴 */
+      knockNoise(t0, 0.016, 0.20*vol, 3800, 1.1);
+      /* 指针木片被拨弯又弹回的短共振，音高固定（机械件，不是竹签） */
+      resonate(t0, [[1750,0.028,0.5],[3520,0.016,0.22]], 0.055*vol);
+      /* 减速到慢时，齿根落座的低频咔哒才听得见 */
+      if(c > 0.55) knockNoise(t0+0.004, 0.03, 0.10*(c-0.4), 950, 2.2);
+    }catch(e){}
+  }
+  /* 【转盘】停下：指针落定咔哒（双击）+ 一声克制木鱼，不用锣 */
+  function wheelLand(){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      knockNoise(t0, 0.02, 0.22, 3400, 1.2);
+      resonate(t0, [[1600,0.04,0.5],[3200,0.02,0.2]], 0.06);
+      knockNoise(t0+0.055, 0.025, 0.16, 1200, 2.0);
+      setTimeout(woodblock, 110);
     }catch(e){}
   }
 
-  /* ---- 中奖音：上行四音阶 + 高音闪光 ---- */
-  function playWin(){
+  /* 【签筒】筒身空腔共鸣：竹筒被签子撞出的低频嗡声，签筒独有 */
+  function tubeCavity(strength){
     if(state.mute) return;
     try{
-      if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-      if(actx.state === 'suspended' && actx.resume) actx.resume();
-      var t0 = actx.currentTime;
-      var notes = [523.25, 659.25, 783.99, 1046.50];
-      notes.forEach(function(f, i){
-        var o = actx.createOscillator(), g = actx.createGain();
-        o.type = 'triangle'; o.frequency.value = f;
-        var s = t0 + i*0.072;
-        g.gain.setValueAtTime(0.0001, s);
-        g.gain.exponentialRampToValueAtTime(0.085, s + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, s + 0.40);
-        o.connect(g); g.connect(actx.destination);
-        o.start(s); o.stop(s + 0.44);
-      });
-      var o2 = actx.createOscillator(), g2 = actx.createGain();
-      o2.type = 'sine'; o2.frequency.value = 2093;
-      var s2 = t0 + 0.30;
-      g2.gain.setValueAtTime(0.0001, s2);
-      g2.gain.exponentialRampToValueAtTime(0.045, s2 + 0.012);
-      g2.gain.exponentialRampToValueAtTime(0.0001, s2 + 0.52);
-      o2.connect(g2); g2.connect(actx.destination);
-      o2.start(s2); o2.stop(s2 + 0.56);
-      var o3 = actx.createOscillator(), g3 = actx.createGain();
-      o3.type = 'sine'; o3.frequency.value = 261.63;
-      g3.gain.setValueAtTime(0.0001, t0);
-      g3.gain.exponentialRampToValueAtTime(0.05, t0 + 0.02);
-      g3.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
-      o3.connect(g3); g3.connect(actx.destination);
-      o3.start(t0); o3.stop(t0 + 0.38);
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      var s = strength || 1;
+      knockNoise(t0, 0.07, 0.07*s, 420, 1.6);
+      resonate(t0, [[196+Math.random()*40,0.30,0.8,0.9],[523,0.14,0.22,0.92]], 0.075*s);
     }catch(e){}
   }
+  /* 【签筒】摇筒：一簇竹签互相碰撞 + 筒身空腔，amp 对应摇晃幅度 */
+  function bambooClatter(n, amp){
+    var count = n || 3, a = amp == null ? 1 : amp;
+    for(var i=0;i<count;i++) bambooTap(i*0.032 + Math.random()*0.045, (0.75 + Math.random()*0.5)*a);
+    tubeCavity(0.55*a + Math.random()*0.3);
+  }
+
+  /* 【滚轮】纸牌翻动：每行切换一张菜单卡翻过去——纸唰声为主，
+     底下垫一声很轻的机械咔哒。speed 0..1：快时唰声连成沙沙，慢时逐张清晰。 */
+  function reelFlip(speed){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      var sp = Math.max(0, Math.min(1, speed == null ? 0.5 : speed));
+      var dur = 0.05 + (1-sp)*0.07;
+      var src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      var f = ac.createBiquadFilter(); f.type='bandpass'; f.Q.value = 0.7;
+      f.frequency.setValueAtTime(750, t0);
+      f.frequency.exponentialRampToValueAtTime(2300, t0 + dur*0.65);
+      f.frequency.exponentialRampToValueAtTime(1000, t0 + dur);
+      var g = ac.createGain();
+      var vol = 0.028 + (1-sp)*0.045;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + dur*0.4);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f); f.connect(g); out(g);
+      src.start(t0, Math.random()*0.5); src.stop(t0 + dur + 0.03);
+      /* 卡片边缘磕到挡片的轻咔哒：低、闷，和转盘的硬哒哒完全不同 */
+      knockNoise(t0 + dur*0.7, 0.022, 0.045 + (1-sp)*0.05, 820, 2.6);
+      resonate(t0 + dur*0.7, [[640,0.035,0.4,0.88]], 0.028);
+    }catch(e){}
+  }
+  /* 【滚轮】落定：最后一张卡落座的纸声 + 陶瓷轻叩，不用锣、不用木鱼 */
+  function reelLand(){
+    if(state.mute) return;
+    try{
+      paperSound(0.22, 0.05, 900, 1800);
+      setTimeout(ding, 70);
+    }catch(e){}
+  }
+  /* 木鱼：空心木腔，基频下滑是木鱼的标志听感 */
+  function woodblock(){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      knockNoise(t0, 0.04, 0.14, 1500, 5);
+      resonate(t0, [[392,0.34,1,0.72],[1180,0.16,0.34,0.85],[1960,0.07,0.12]], 0.16);
+    }catch(e){}
+  }
+  /* 小锣：非谐泛音 + 长衰减 + 轻微拍频晃动 */
+  function gong(){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      knockNoise(t0, 0.09, 0.05, 4200, 2.5);
+      resonate(t0, [
+        [294,2.4,0.55],[441,1.9,0.34],[587,1.5,0.26],[831,1.15,0.18],
+        [1175,0.8,0.11],[1568,0.5,0.06],[2093,0.32,0.035]
+      ], 0.075);
+      /* 拍频：同频微偏的第二层，产生锣面晃动感 */
+      resonate(t0+0.01, [[296.5,2.0,0.3],[590,1.2,0.14]], 0.05);
+    }catch(e){}
+  }
+  /* 纸声：滤波噪声扫频，签纸摩擦/翻动 */
+  function paperSound(dur, gain, fromF, toF){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      var src = ac.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      var f = ac.createBiquadFilter(); f.type='bandpass'; f.Q.value = 0.9;
+      f.frequency.setValueAtTime(fromF||700, t0);
+      f.frequency.exponentialRampToValueAtTime(toF||2400, t0 + dur*0.7);
+      f.frequency.exponentialRampToValueAtTime(900, t0 + dur);
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain||0.06, t0 + dur*0.35);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      src.connect(f); f.connect(g); out(g);
+      src.start(t0, Math.random()*0.5); src.stop(t0 + dur + 0.05);
+    }catch(e){}
+  }
+  /* 抽签上升：竹签与筒口摩擦 */
+  function stickRise(){ paperSound(0.6, 0.045, 500, 1600); bambooTap(0.42, 0.5); }
+  /* 翻签：纸声唰 */
+  function whoosh(){ paperSound(0.38, 0.075, 600, 3200); }
+  /* 收藏：陶瓷碗轻叩 */
+  function ding(){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      knockNoise(t0, 0.03, 0.05, 5200, 9);
+      resonate(t0, [[2210,0.9,0.5],[3310,0.55,0.22],[4970,0.3,0.08]], 0.055);
+    }catch(e){}
+  }
+  /* 【撒花】彩纸散开的沙沙声 + 风铃/编钟轻点缀，与撒花动画同步。
+     音量克制，只做氛围，不盖过各玩法的落定声。 */
+  function confettiSound(){
+    if(state.mute) return;
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      /* 彩纸喷出：宽带纸沙沙，先扬后落 */
+      for(var i=0;i<3;i++){
+        setTimeout(function(){ paperSound(0.55, 0.030, 1400, 4200); }, i*130);
+      }
+      /* 花瓣飘落的细碎摩擦 */
+      for(var j=0;j<7;j++){
+        knockNoise(t0 + 0.15 + j*0.11 + Math.random()*0.06, 0.05, 0.012, 5200, 0.8);
+      }
+      /* 风铃/编钟：三声高频金属共振，随机间隔，长衰减，极轻 */
+      var bells = [2637, 3136, 3520, 4186];
+      for(var k=0;k<3;k++){
+        var f = bells[Math.floor(Math.random()*bells.length)];
+        resonate(t0 + 0.08 + k*0.19 + Math.random()*0.08,
+          [[f,1.6,0.5],[f*2.74,0.8,0.16],[f*5.4,0.35,0.05]], 0.020);
+      }
+    }catch(e){}
+  }
+
+  /* 【背景音乐】古琴拨弦氛围：无外部音频文件，物理建模合成。
+     拨弦=指甲噪声瞬态 + 弦的谐波列长衰减 + 琴身低频共鸣；
+     五声音阶稀疏随机行走，间隔 3-6 秒一个音，音量很低。
+     默认关，用户点「音乐」才播（避开自动播放拦截）。 */
+  var bgmTimer = null, bgmStep = 3;
+  var GUQIN = [196.00, 220.00, 261.63, 293.66, 329.63, 392.00, 440.00, 523.25]; /* G A C D E G A C */
+  function guqinPluck(freq, vol){
+    try{
+      var ac = ensureCtx(), t0 = ac.currentTime;
+      var v = vol || 0.05;
+      /* 指甲划过琴弦的细噪声 */
+      knockNoise(t0, 0.035, v*0.55, freq*9, 1.4);
+      /* 弦振动：谐波列，越高衰减越快；基频微降模拟张力释放 */
+      resonate(t0, [
+        [freq,     3.6, 1.00, 0.997],
+        [freq*2,   2.4, 0.42, 0.998],
+        [freq*3,   1.5, 0.20],
+        [freq*4,   0.9, 0.10],
+        [freq*5,   0.5, 0.05]
+      ], v);
+      /* 琴身空腔的低频嗡鸣 */
+      resonate(t0, [[freq/2, 2.8, 0.30, 0.995]], v*0.8);
+    }catch(e){}
+  }
+  function bgmTick(){
+    if(!state.bgm) return;
+    if(state.mute){ bgmTimer = setTimeout(bgmTick, 3000); return; } /* 总静音时背景音乐也停声 */
+    /* 音高随机行走，避免机械循环感；偶尔双音（泛音式轻点） */
+    bgmStep += Math.floor(Math.random()*5) - 2;
+    bgmStep = Math.max(0, Math.min(GUQIN.length-1, bgmStep));
+    guqinPluck(GUQIN[bgmStep], 0.0084 + Math.random()*0.0036); /* 垫乐音量：约为原来的 1/5 */
+    if(Math.random() < 0.22){
+      setTimeout(function(){
+        if(state.bgm) guqinPluck(GUQIN[Math.min(GUQIN.length-1, bgmStep+2)], 0.005);
+      }, 420 + Math.random()*380);
+    }
+    bgmTimer = setTimeout(bgmTick, 3000 + Math.random()*3200);
+  }
+  function setBgm(on){
+    state.bgm = !!on; save();
+    if(bgmTimer){ clearTimeout(bgmTimer); bgmTimer = null; }
+    if(state.bgm){ ensureCtx(); bgmTick(); }
+    var b = $('bgmBtn');
+    if(b) b.textContent = state.bgm ? '音乐开' : '音乐';
+  }
+
+  /* 揭晓声已按玩法拆分：转盘 wheelLand / 签筒 gong / 滚轮 reelLand，不再共用 */
 
   /* ================= 菜池 ================= */
   var meal = 'l';
@@ -10132,13 +10707,26 @@ if('serviceWorker' in navigator){
     });
   }
   function pickFrom(list){ return list[Math.floor(Math.random()*list.length)]; }
+  function dishEmoji(d){
+    var n = d.n;
+    var rules = [[/火锅|涮|串串|麻辣烫|冒菜|钵钵/,'🍲'],[/烧烤|烤肉|撸串|烤翅|烤茄|烤韭|烤面筋|烤生蚝/,'🍢'],
+      [/面|粉|米线|拉面|河粉/,'🍜'],[/饺|馄饨|抄手/,'🥟'],[/包|馒头|饼|馍/,'🥟'],
+      [/饭|盖饭|煲仔/,'🍚'],[/粥/,'🥣'],[/鱼|虾|蟹|生蚝|田螺/,'🐟'],[/鸡|鸭|鹅/,'🍗'],
+      [/牛|羊/,'🥩'],[/猪|排骨|肉/,'🍖'],[/汉堡|麦当劳|肯德基|炸鸡/,'🍔'],[/披萨/,'🍕'],
+      [/寿司|刺身/,'🍣'],[/沙拉/,'🥗'],[/三明治|卷饼|热狗/,'🌯'],[/奶茶|拿铁|咖啡/,'🧋'],
+      [/冰淇淋|冰|雪糕/,'🍦'],[/蛋糕|提拉米苏|巴斯克|舒芙蕾|泡芙|可颂|贝果|蛋挞/,'🍰'],
+      [/豆腐|豆花|豆浆/,'🍮'],[/汤/,'🍲'],[/蛋/,'🍳']];
+    for(var i=0;i<rules.length;i++) if(rules[i][0].test(n)) return rules[i][1];
+    var byCat = {'中餐':'🍽️','小吃':'🍡','甜食':'🍮','粉面米线':'🍜','饺子面食':'🥟','盖饭快餐':'🍚','火锅烧烤':'🍲','西式':'🍴'};
+    return byCat[d.c] || '🍽️';
+  }
 
   /* ================= 主题 ================= */
   var THEMES = [
-    { id:'warm', name:'暖米', bg:'#F6EFE5', card:'#FFFCF7', accent:'#D0451B', ink:'#241C16' },
-    { id:'ink', name:'墨夜', bg:'#15120E', card:'#211C15', accent:'#D4693C', ink:'#F2E8DA' },
-    { id:'celadon', name:'青瓷', bg:'#E9F0E9', card:'#FAFCF8', accent:'#3D7B5A', ink:'#1C2A22' },
-    { id:'cinnabar', name:'朱砂', bg:'#F5E8DC', card:'#FFFAF4', accent:'#A62E24', ink:'#2B1611' }
+    { id:'warm', name:'暖米', bg:'#F4EDDF', card:'#FBF6EA', accent:'#B23A24', ink:'#2B2118' },
+    { id:'ink', name:'墨夜', bg:'#171310', card:'#211B16', accent:'#C4553A', ink:'#EDE2CE' },
+    { id:'celadon', name:'青瓷', bg:'#E7EDE3', card:'#F5F7EF', accent:'#8E3B28', ink:'#22302A' },
+    { id:'cinnabar', name:'朱砂', bg:'#F2E7D8', card:'#FAF2E4', accent:'#9E2F22', ink:'#2E1B14' }
   ];
   function applyTheme(){
     document.body.setAttribute('data-theme', state.theme);
@@ -10257,7 +10845,7 @@ if('serviceWorker' in navigator){
       ctx.textBaseline = 'middle';
       ctx.font = '600 ' + Math.max(12, Math.round(s/22)) + 'px "Songti SC","Source Han Serif SC",serif';
       var name = W.sectors[i].n;
-      if(name.length > 5) name = name.slice(0,5);
+      if(W.sectors[i].n.length > 5) name = W.sectors[i].n.slice(0,5);
       ctx.fillStyle = 'rgba(46,32,20,.88)';
       ctx.fillText(name, flip ? -(R-16) : (R-16), 0);
       ctx.restore();
@@ -10291,7 +10879,7 @@ if('serviceWorker' in navigator){
     ctx.fillStyle = 'rgba(70,45,20,.75)';
     ctx.font = '600 ' + Math.round(hr*0.62) + 'px "Songti SC",serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('抽', cx, cy+1);
+    ctx.fillText('食', cx, cy+1);
   }
 
   function shade(hex, pct){
@@ -10391,7 +10979,7 @@ if('serviceWorker' in navigator){
     var d = W.sectors[idx];
     $('pointer').classList.add('kick');
     setTimeout(function(){ $('pointer').classList.remove('kick'); }, 160);
-    playWin();
+    wheelLand(); buzz([12,30,22]);
     if(!d){ W.spinning = false; $('spinBtn').disabled = false; return; }
     // 先让指针停住的扇区亮一下，再弹结果卡
     W.winIndex = idx;
@@ -10417,16 +11005,24 @@ if('serviceWorker' in navigator){
 
     W.winIndex = -1;
     W.spinning = true; $('spinBtn').disabled = true;
-    var ticks = 0;
-    var iv = setInterval(function(){
-      if(ticks++ > 40){ clearInterval(iv); return; }
-      beep(430 + Math.random()*120, .028, .022);
-    }, 62);
-
-    tween(W.rot, target, 3200, 'outQuart', function(val){
+    buzz(18);
+    var lastIdx = sectorAtPointer();
+    var lastTickAt = performance.now();
+    tween(W.rot, target, 3400, 'outQuint', function(val){
       W.rot = val; drawWheel();
+      var cur = sectorAtPointer();
+      if(cur !== lastIdx){
+        lastIdx = cur;
+        var now = performance.now(), gap = now - lastTickAt;
+        lastTickAt = now;
+        /* 间隔越长=转得越慢，单声越清晰；快时只留细密哒哒 */
+        ratchetTick(Math.min(1, gap / 260));
+        if(gap > 130) buzz(6);
+        var ptr = $('pointer');
+        ptr.classList.add('kick');
+        setTimeout(function(){ ptr.classList.remove('kick'); }, 70);
+      }
     }, function(){
-      clearInterval(iv);
       W.rot = target;
       drawWheel();
       finishWheel(idx);
@@ -10449,7 +11045,9 @@ if('serviceWorker' in navigator){
       el.style.left = left + 'px';
       el.style.bottom = (Math.random()*16) + 'px';
       el.style.height = (78 + Math.random()*22) + 'px';
-      el.style.transform = 'rotate(' + (Math.random()*8-4) + 'deg)';
+      el.style.setProperty('--r', (Math.random()*10-5).toFixed(1) + 'deg');
+      el.style.setProperty('--d', (Math.random()*0.22).toFixed(2) + 's');
+      el.style.setProperty('--amp', (9 + Math.random()*13).toFixed(0) + 'px');
       el.textContent = d.n.slice(0,5);
       sticksBox.appendChild(el);
     }
@@ -10465,36 +11063,74 @@ if('serviceWorker' in navigator){
 
     var sticks = [].slice.call(sticksBox.children);
     var chosen = sticks[Math.floor(Math.random()*sticks.length)];
+    var glow = $('tubeGlow');
 
+    /* 第一段：摇筒，签子哗啦窜动 */
     tube.classList.add('shake');
-    beep(260,.08,.05);
-    setTimeout(function(){ beep(300,.07,.04); }, 180);
+    sticksBox.classList.add('rattling');
+    buzz([25,35,25,35,25,35,40]);
+    var shakeStart = performance.now();
+    var clatterIv = setInterval(function(){
+      /* 摇晃幅度包络：起摇渐强、收尾渐弱，音量跟随 */
+      var p = Math.min(1, (performance.now() - shakeStart) / 1180);
+      var amp = 0.45 + Math.sin(p * Math.PI) * 0.85;
+      bambooClatter(2 + Math.floor(Math.random()*3), amp);
+    }, 130);
+    bambooClatter(5, 0.6);
 
     setTimeout(function(){
+      clearInterval(clatterIv);
       tube.classList.remove('shake');
-      if(chosen){
-        chosen.textContent = target.n.slice(0,3);
-        chosen.classList.add('out');
-      }
-      beep(520,.06,.05);
-    }, 700);
+      sticksBox.classList.remove('rattling');
+      bambooClatter(2, 0.4);
+      buzz(20);
 
-    setTimeout(function(){
-      playWin();
-      if(chosen) chosen.classList.add('land');
+      /* 第二段：一支签慢慢探头升起（背面朝外，还看不到菜名） */
+      if(chosen){
+        chosen.textContent = '？';
+        chosen.classList.add('peek');
+      }
+      stickRise();
+
       setTimeout(function(){
-        W.spinning = false; $('spinBtn').disabled = false;
-        showResult(target);
+        /* 第三段：抽出 + 翻转揭晓 */
+        if(chosen){
+          chosen.classList.remove('peek');
+          chosen.classList.add('out');
+          chosen.classList.add('flip');
+          setTimeout(function(){
+            chosen.textContent = target.n.slice(0,5);
+          }, 360);
+        }
+        whoosh();
+        buzz([15,30,45]);
+
         setTimeout(function(){
-          if(chosen){ chosen.classList.remove('out'); chosen.classList.remove('land'); }
-        }, 900);
-      }, 620);
-    }, 1420);
+          gong(); /* 签筒揭晓独有：小锣 */
+          if(glow) glow.classList.add('on');
+          if(chosen) chosen.classList.add('land');
+          setTimeout(function(){
+            W.spinning = false; $('spinBtn').disabled = false;
+            showResult(target);
+            setTimeout(function(){
+              if(glow) glow.classList.remove('on');
+              if(chosen){ chosen.classList.remove('out','land','flip'); }
+            }, 900);
+          }, 700);
+        }, 820);
+      }, 760);
+    }, 1180);
   }
 
   /* ================= 滚轮 ================= */
   var strip = $('strip'), slot = $('slot') || document.querySelector('.slot');
-  var ROW = 112;
+  /* 行高必须与 CSS .cell/.slot 高度一致：重设计改到 118px 后这里仍是旧值 112，
+     每行差 6px、五十多行累积偏出数行，导致滚轮落点与结果不一致。
+     改为运行时实测行高，CSS 再改也不会错位。 */
+  function rowH(){
+    var c = strip && strip.querySelector('.cell');
+    return (c && c.offsetHeight) || (slot && slot.clientHeight) || 118;
+  }
 
   function cellHTML(d){
     return '<div class="cell"><span>'+esc(d.n)+'<small>'+esc(d.c)+'</small></span></div>';
@@ -10520,18 +11156,27 @@ if('serviceWorker' in navigator){
     strip.style.transform = 'translateY(0px)';
     strip.innerHTML = html;
 
+    var ROW = rowH();
     var dist = (LEN-1)*ROW;
-    var dur = 2000 + Math.floor(Math.random()*300);
-    var ticks = 0;
-    var iv = setInterval(function(){
-      if(ticks++ > 34){ clearInterval(iv); return; }
-      beep(470 + Math.random()*110, .026, .022);
-    }, 56);
-
-    tween(0, dist, dur, 'outQuad', function(y){
+    var dur = 2200 + Math.floor(Math.random()*300);
+    buzz(18);
+    strip.classList.add('fast');
+    var lastRow = 0, lastFlipAt = performance.now();
+    tween(0, dist, dur, 'outQuart', function(y, t){
       strip.style.transform = 'translateY('+(-y).toFixed(2)+'px)';
+      if(t > 0.62 && t <= 0.85){ strip.classList.remove('fast'); strip.classList.add('mid'); }
+      else if(t > 0.85){ strip.classList.remove('mid'); }
+      var row = Math.floor(y / ROW);
+      if(row !== lastRow){
+        lastRow = row;
+        var now = performance.now(), gap = now - lastFlipAt;
+        lastFlipAt = now;
+        /* 间隔短=高速，纸唰连成沙沙；减速后逐张清晰落定 */
+        reelFlip(Math.max(0, 1 - gap / 240));
+        if(gap > 170) buzz(8);
+      }
     }, function(){
-      clearInterval(iv);
+      strip.classList.remove('fast','mid');
       // 拉霸回弹：先过头 9px 再弹回
       tween(dist, dist+9, 90, 'outQuad', function(y){
         strip.style.transform = 'translateY('+(-y).toFixed(2)+'px)';
@@ -10540,7 +11185,7 @@ if('serviceWorker' in navigator){
           strip.style.transform = 'translateY('+(-y).toFixed(2)+'px)';
         }, function(){
           strip.style.transform = 'translateY('+(-dist)+'px)';
-          playWin();
+          reelLand(); buzz([18,35,26]);
           slot.classList.add('land');
           setTimeout(function(){
             slot.classList.remove('land');
@@ -10557,9 +11202,8 @@ if('serviceWorker' in navigator){
   function doSpin(){
     if(W.spinning) return;
     if(!pool().length){ toast('这个时段没菜了，换个餐别或清空已吃'); return; }
-    if(state.mode === 'wheel') spinWheel();
-    else if(state.mode === 'tube') spinTube();
-    else spinReel();
+    if(state.mode === 'tube') spinTube();
+    else spinWheel();
   }
 
   /* ================= 结果卡 ================= */
@@ -10567,6 +11211,7 @@ if('serviceWorker' in navigator){
   var curResult = null;
 
   function celebrate(){
+    confettiSound(); /* 与撒花动画同帧触发 */
     try{
       if(!window.confetti) return;
       var cs = getComputedStyle(document.body);
@@ -10577,8 +11222,8 @@ if('serviceWorker' in navigator){
         origin: { x: 0.5, y: 0.62 }, colors: cols, disableForReducedMotion: true
       });
       setTimeout(function(){
-        window.confetti({ particleCount: 26, angle: 60, spread: 46, origin: { x: 0, y: 0.72 }, colors: cols, disableForReducedMotion: true });
-        window.confetti({ particleCount: 26, angle: 120, spread: 46, origin: { x: 1, y: 0.72 }, colors: cols, disableForReducedMotion: true });
+        window.confetti({ particleCount: 13, angle: 60, spread: 46, origin: { x: 0, y: 0.72 }, colors: cols, disableForReducedMotion: true });
+        window.confetti({ particleCount: 13, angle: 120, spread: 46, origin: { x: 1, y: 0.72 }, colors: cols, disableForReducedMotion: true });
       }, 170);
     }catch(e){}
   }
@@ -10614,9 +11259,267 @@ if('serviceWorker' in navigator){
   $('almClose').onclick = closeSheets;
   $('tcCard').onclick = openAlmanac;
 
+  /* ================= 结果分享卡（今日食签） ================= */
+  var shareStamped = false, shareBlobUrl = null, shareData = null;
+
+  function tipsForDish(d){
+    var n = d.n, c = d.c, h = hashStr(n + c);
+    var pair, eat, scene, kcal;
+    if(/火锅|涮|串串|麻辣烫|冒菜|钵钵|羊蝎子|铁锅炖/.test(n)){
+      pair = '配一碟清爽凉菜，解腻又解辣'; eat = '先荤后素，蘸料别调太咸'; scene = '适合约上朋友慢慢吃'; kcal = '约 700–1000 大卡';
+    } else if(/烧烤|烤肉|撸串|烤翅|烤茄|烤韭|烤面筋|烤生蚝|小龙虾|田螺/.test(n)){
+      pair = '配一杯冰饮或酸梅汤最对味'; eat = '趁热吃，凉了风味打折'; scene = '适合夜晚和朋友小聚'; kcal = '约 600–900 大卡';
+    } else if(/面|粉|米线|拉面|河粉|馄饨|抄手/.test(n)){
+      pair = '加个蛋或一份青菜更满足'; eat = '先喝口汤，再拌匀开吃'; scene = '适合想吃口热乎的时候'; kcal = '约 450–700 大卡';
+    } else if(/饺|包子|小笼|生煎|锅贴|烧麦|馒头|饼|馍/.test(n)){
+      pair = '配一碗热汤或豆浆刚好'; eat = '蘸点醋，趁热一口一个'; scene = '适合早餐或轻晚餐'; kcal = '约 400–650 大卡';
+    } else if(/奶茶|拿铁|咖啡|冰淇淋|蛋糕|提拉米苏|巴斯克|舒芙蕾|泡芙|可颂|贝果|蛋挞|糖水|双皮奶|杨枝甘露|班戟|红豆沙|芋圆|布丁|糯米糍|奶盖|绿豆沙|雪媚娘|龟苓膏|冰/.test(n)){
+      pair = '配一杯无糖茶，甜而不腻'; eat = '慢慢品，别一口气吃完'; scene = '适合下午给自己充个电'; kcal = '约 250–500 大卡';
+    } else if(/粥|汤|豆浆|豆腐脑/.test(n)){
+      pair = '配点小菜，清淡又舒服'; eat = '小口慢喝，暖胃不烫嘴'; scene = '适合清晨或想吃清淡时'; kcal = '约 250–450 大卡';
+    } else if(c === '西式' || /汉堡|披萨|意面|牛排|三明治|沙拉|热狗|卷饼|薯条|炸鸡/.test(n)){
+      pair = '配一份沙拉或气泡水更清爽'; eat = '趁热吃，口感最佳'; scene = '适合换换口味的日子'; kcal = '约 550–850 大卡';
+    } else if(c === '小吃'){
+      pair = '配一杯冰饮，边走边吃最香'; eat = '趁热吃，凉了就少了灵魂'; scene = '适合解馋和逛吃的时候'; kcal = '约 350–600 大卡';
+    } else if(c === '盖饭快餐' || /饭/.test(n)){
+      pair = '配一份青菜或例汤更均衡'; eat = '把汤汁拌匀，每口都入味'; scene = '适合忙碌日快速解决一餐'; kcal = '约 600–850 大卡';
+    } else {
+      pair = '配一碗米饭和一份青菜'; eat = '趁热吃，家常味最抚人心'; scene = '适合认真吃一顿正餐'; kcal = '约 550–800 大卡';
+    }
+    var extra = ['七分饱刚好', '专心吃十分钟', '吃完走两步', '慢慢嚼更香'];
+    return [pair, eat + ' · ' + kcal, scene + ' · ' + extra[h % extra.length]];
+  }
+
+  function shareCardData(d){
+    var now = new Date();
+    var seed = now.getFullYear() + '-' + (now.getMonth()+1) + '-' + now.getDate();
+    var h = hashStr(seed);
+    var wd = ['周日','周一','周二','周三','周四','周五','周六'][now.getDay()];
+    var lunarStr = '', yi = '', ji = '', ganzhi = '';
+    var l = lunarOf(now);
+    if(l){
+      try{
+        lunarStr = '农历' + l.getMonthInChinese() + '月' + l.getDayInChinese();
+        ganzhi = l.getDayInGanZhi() + '日';
+        yi = (l.getDayYi() || []).slice(0,2).join(' ') || '诸事不宜';
+        ji = (l.getDayJi() || []).slice(0,2).join(' ') || '诸事不宜';
+      }catch(e){}
+    }
+    if(!yi){ yi = YI[h % YI.length]; ji = JI[(h >>> 7) % JI.length]; }
+    var modeName = { wheel:'转盘', tube:'签筒' }[state.mode] || '转盘';
+    return {
+      dish: d,
+      dateStr: (now.getMonth()+1) + '月' + now.getDate() + '日 ' + wd,
+      lunarStr: lunarStr, ganzhi: ganzhi, yi: yi, ji: ji,
+      line: LINES[h % LINES.length],
+      tips: tipsForDish(d),
+      source: '由' + modeName + '抽中'
+    };
+  }
+
+  function wrapText(ctx, text, maxW){
+    var lines = [], cur = '';
+    for(var i=0;i<text.length;i++){
+      var test = cur + text[i];
+      if(ctx.measureText(test).width > maxW && cur){ lines.push(cur); cur = text[i]; }
+      else cur = test;
+    }
+    if(cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawShareCard(data, stamped){
+    var W = 1080, H = 1440;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    var cs = getComputedStyle(document.body);
+    function v(name, fb){ var x = (cs.getPropertyValue(name)||'').trim(); return x || fb; }
+    var bg = v('--card','#FBF6EA'), ink = v('--ink','#2B2118'), ink2 = v('--ink2','#4A3B2E');
+    var muted = v('--muted','#94826F'), line = v('--line','#E6D9C8');
+    var accent = v('--accent','#B23A24'), gold = v('--gold','#BF8A45'), soft = v('--soft','#F7E9D8');
+    var serif = '"Songti SC","Source Han Serif SC","Noto Serif SC",serif';
+    var sans = '"PingFang SC","Microsoft YaHei",sans-serif';
+    /* 米纸底 */
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    var grad = ctx.createRadialGradient(W*0.5, H*0.30, 60, W*0.5, H*0.30, 640);
+    grad.addColorStop(0, soft); grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.55; ctx.fillStyle = grad; ctx.fillRect(0,0,W,H); ctx.globalAlpha = 1;
+    /* 纸纹噪点（种子固定，保证每次一致） */
+    var seed = 1234567;
+    function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    ctx.fillStyle = ink;
+    for(var i=0;i<2600;i++){
+      ctx.globalAlpha = 0.018 + rnd()*0.03;
+      ctx.fillRect(rnd()*W, rnd()*H, 1.6, 1.6);
+    }
+    ctx.globalAlpha = 1;
+    /* 双线边框 */
+    ctx.strokeStyle = gold; ctx.lineWidth = 3; ctx.strokeRect(42,42,W-84,H-84);
+    ctx.strokeStyle = line; ctx.lineWidth = 1.5; ctx.strokeRect(58,58,W-116,H-116);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    /* 抬头 */
+    ctx.fillStyle = accent; ctx.font = '600 34px ' + sans;
+    ctx.fillText('今 日 食 签', W/2, 128);
+    ctx.fillStyle = ink; ctx.font = '700 62px ' + serif;
+    ctx.fillText(data.dateStr, W/2, 202);
+    ctx.fillStyle = muted; ctx.font = '400 32px ' + sans;
+    var sub = [data.lunarStr, data.ganzhi].filter(Boolean).join(' · ');
+    if(sub) ctx.fillText(sub, W/2, 262);
+    /* 分隔线 + 小菱形 */
+    ctx.strokeStyle = line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(150,312); ctx.lineTo(W/2-26,312); ctx.moveTo(W/2+26,312); ctx.lineTo(W-150,312); ctx.stroke();
+    ctx.save(); ctx.translate(W/2,312); ctx.rotate(Math.PI/4);
+    ctx.fillStyle = accent; ctx.fillRect(-9,-9,18,18); ctx.restore();
+    /* 宜忌 */
+    ctx.font = '600 38px ' + serif;
+    ctx.fillStyle = accent; ctx.fillText('宜 ' + data.yi, W/2, 372);
+    ctx.fillStyle = ink2; ctx.fillText('忌 ' + data.ji, W/2, 432);
+    ctx.fillStyle = muted; ctx.font = 'italic 400 31px ' + serif;
+    wrapText(ctx, data.line, W-280).slice(0,2).forEach(function(ln, idx){
+      ctx.fillText(ln, W/2, 500 + idx*44);
+    });
+    /* 蒸汽 */
+    ctx.strokeStyle = gold; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    [-70,0,70].forEach(function(dx, idx){
+      ctx.globalAlpha = 0.34 - idx*0.06;
+      ctx.beginPath();
+      var x = W/2 + dx, y = 690;
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x-26, y-42, x+26, y-78, x, y-122);
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    /* 菜名主角 */
+    ctx.fillStyle = accent; ctx.font = '600 32px ' + sans;
+    ctx.fillText('今 天 就 吃', W/2, 742);
+    var name = data.dish.n, fs = 118;
+    ctx.font = '800 ' + fs + 'px ' + serif;
+    while(ctx.measureText(name).width > W-200 && fs > 54){
+      fs -= 6; ctx.font = '800 ' + fs + 'px ' + serif;
+    }
+    ctx.fillStyle = ink;
+    ctx.fillText(name, W/2, 742 + 44 + fs/2);
+    var catY = 742 + 44 + fs + 52;
+    ctx.fillStyle = muted; ctx.font = '400 33px ' + sans;
+    ctx.fillText(data.dish.c + (data.dish.k && data.dish.k !== '综合' ? ' · ' + data.dish.k : ''), W/2, catY);
+    /* tips */
+    var tipsY = Math.max(catY + 66, 1085);
+    ctx.strokeStyle = line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(150,tipsY-34); ctx.lineTo(W-150,tipsY-34); ctx.stroke();
+    ctx.textAlign = 'left';
+    data.tips.forEach(function(tip, idx){
+      var y = tipsY + idx*58;
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(168, y, 7, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = ink2; ctx.font = '400 32px ' + sans;
+      var lines = wrapText(ctx, tip, W-320);
+      ctx.fillText(lines[0] || tip, 198, y);
+    });
+    ctx.textAlign = 'center';
+    /* 落款 */
+    ctx.fillStyle = muted; ctx.font = '400 30px ' + sans;
+    ctx.fillText(data.source + ' · 今天吃啥', W/2, H-128);
+    /* 小印章：食 */
+    ctx.save();
+    ctx.translate(W-168, H-168); ctx.rotate(-0.06);
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    if(ctx.roundRect) ctx.roundRect(-44,-44,88,88,14); else ctx.rect(-44,-44,88,88);
+    ctx.fill();
+    ctx.fillStyle = '#FFF7F1'; ctx.font = '800 52px ' + serif;
+    ctx.fillText('食', 0, 3);
+    ctx.restore();
+    /* 双击盖章：就它了 */
+    if(stamped){
+      ctx.save();
+      ctx.translate(W-252, H-330); ctx.rotate(-11*Math.PI/180);
+      ctx.globalAlpha = 0.94;
+      ctx.strokeStyle = accent; ctx.lineWidth = 7;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(-118,-52,236,104,18); else ctx.rect(-118,-52,236,104);
+      ctx.stroke();
+      ctx.fillStyle = accent; ctx.font = '800 56px ' + serif;
+      ctx.fillText('就 它 了', 0, 4);
+      ctx.restore();
+    }
+    return cv;
+  }
+
+  function renderShareCard(d){
+    shareStamped = false;
+    shareData = shareCardData(d);
+    var stamp = $('stampMark');
+    stamp.classList.remove('on','hide');
+    var card = $('shareCard');
+    card.classList.remove('wiggle');
+    card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
+    try{
+      var cv = drawShareCard(shareData, false);
+      $('shareImg').src = cv.toDataURL('image/png');
+    }catch(e){
+      $('shareImg').removeAttribute('src');
+    }
+  }
+
+  function stampCard(){
+    if(!curResult || shareStamped) return;
+    shareStamped = true;
+    var stamp = $('stampMark');
+    stamp.classList.remove('on','hide'); void stamp.offsetWidth; stamp.classList.add('on');
+    woodblock(); buzz(35);
+    setTimeout(function(){ stamp.classList.add('hide'); }, 460);
+    try{
+      var cv = drawShareCard(shareData, true);
+      $('shareImg').src = cv.toDataURL('image/png');
+    }catch(e){}
+    toast('盖好了，就它了');
+  }
+  (function(){
+    var card = $('shareCard'), lastTap = 0;
+    card.addEventListener('dblclick', function(e){ e.preventDefault(); stampCard(); });
+    card.addEventListener('touchend', function(){
+      var now = Date.now();
+      if(now - lastTap < 340){ stampCard(); lastTap = 0; }
+      else lastTap = now;
+    }, { passive:true });
+  })();
+
+  $('rvSave').onclick = function(){
+    if(!curResult || !shareData) return;
+    var btn = this;
+    btn.disabled = true; btn.textContent = '生成中…';
+    function done(msg){ btn.disabled = false; btn.textContent = '保存食签'; if(msg) toast(msg); }
+    try{
+      var cv = drawShareCard(shareData, shareStamped);
+      var finish = function(blob){
+        try{
+          if(shareBlobUrl) URL.revokeObjectURL(shareBlobUrl);
+          shareBlobUrl = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = shareBlobUrl;
+          a.download = '今日食签-' + curResult.n + '.png';
+          document.body.appendChild(a); a.click(); a.remove();
+          done('食签已保存，长按图片也能存');
+        }catch(e){ done('保存失败，长按图片试试'); }
+      };
+      if(cv.toBlob){
+        cv.toBlob(function(blob){
+          if(blob) finish(blob);
+          else done('生成失败，长按图片试试');
+        }, 'image/png');
+      } else {
+        var a2 = document.createElement('a');
+        a2.href = cv.toDataURL('image/png');
+        a2.download = '今日食签-' + curResult.n + '.png';
+        document.body.appendChild(a2); a2.click(); a2.remove();
+        done('食签已保存，长按图片也能存');
+      }
+    }catch(e){ done('生成失败，长按图片试试'); }
+  };
+
   function showResult(d){
     curResult = d;
-    $('rvName').textContent = d.n;
+    $('rvName').innerHTML = '<span class="rvEmoji">'+dishEmoji(d)+'</span>'+esc(d.n);
     $('rvCat').textContent = d.c;
     $('rvFav').classList.toggle('on', state.fav.indexOf(d.n) >= 0);
     $('rvFav').textContent = state.fav.indexOf(d.n) >= 0 ? '已收藏' : '收藏';
@@ -10626,7 +11529,11 @@ if('serviceWorker' in navigator){
     state.recent = state.recent.slice(0,10);
     save();
     renderToday();
+    renderShareCard(d);
     openSheet(resultSheet);
+    /* 揭晓：签纸展开的纸声 + 一声木鱼，再撒花 */
+    paperSound(0.42, 0.055, 650, 2600);
+    setTimeout(woodblock, 130);
     celebrate();
   }
 
@@ -10635,7 +11542,7 @@ if('serviceWorker' in navigator){
     if(!curResult) return;
     var i = state.fav.indexOf(curResult.n);
     if(i >= 0){ state.fav.splice(i,1); this.classList.remove('on'); this.textContent='收藏'; toast('已取消收藏'); }
-    else { state.fav.push(curResult.n); this.classList.add('on'); this.textContent='已收藏'; toast('已收藏'); }
+    else { state.fav.push(curResult.n); this.classList.add('on'); this.textContent='已收藏'; toast('已收藏'); ding(); buzz(25); }
     save();
   };
   $('rvBan').onclick = function(){
@@ -10677,6 +11584,22 @@ if('serviceWorker' in navigator){
     toast(state.mute ? '已静音' : '音效已开');
   };
   $('themeBtn').onclick = function(){ openSheet($('sheetTheme')); };
+  /* 背景音乐独立开关，默认关；上次开着的话，首次触摸页面后才开始播 */
+  (function(){
+    var b = $('bgmBtn');
+    if(b) b.textContent = state.bgm ? '音乐开' : '音乐';
+    if(b) b.onclick = function(){
+      setBgm(!state.bgm);
+      toast(state.bgm ? '背景音乐已开' : '背景音乐已关');
+    };
+    if(state.bgm){
+      var kick = function(){
+        document.removeEventListener('pointerdown', kick);
+        if(state.bgm && !bgmTimer) setBgm(true);
+      };
+      document.addEventListener('pointerdown', kick);
+    }
+  })();
 
   /* ---- 地区菜系 ---- */
   var CUISINES = ['综合','川渝','粤港','湘菜','江浙沪','北方','西北','云贵桂','闽台','东北','日韩','西式'];
@@ -10751,7 +11674,8 @@ if('serviceWorker' in navigator){
 
   function onMotion(e){
     if(!shakeOn) return;
-    if(state.mode !== 'tube' || W.spinning) return;
+    if(W.spinning) return;
+    var resultOpen = resultSheet.classList.contains('open');
     var a = e.accelerationIncludingGravity || e.acceleration;
     if(!a || a.x === null || a.x === undefined) return;
     var mag = Math.sqrt((a.x||0)*(a.x||0) + (a.y||0)*(a.y||0) + (a.z||0)*(a.z||0));
@@ -10761,7 +11685,14 @@ if('serviceWorker' in navigator){
     lastMag = mag;
     if(delta > SHAKE_THRESHOLD && now - lastShakeAt > SHAKE_TIMEOUT){
       lastShakeAt = now;
-      spinTube();
+      if(resultOpen){
+        /* 结果页摇一摇只晃食签，不重抽 */
+        var card = $('shareCard');
+        card.classList.remove('wiggle'); void card.offsetWidth; card.classList.add('wiggle');
+        paperSound(0.3, 0.035, 800, 2200); buzz(18);
+      } else if(state.mode === 'tube'){
+        spinTube();
+      }
     }
   }
   function bindShake(){
@@ -10894,16 +11825,15 @@ if('serviceWorker' in navigator){
 
   /* ================= 玩法切换 ================= */
   function setMode(m){
+    if(m !== 'tube') m = 'wheel'; /* 旧版本存的滚轮模式自动落到转盘 */
     state.mode = m; save();
     [].forEach.call($('modes').children, function(b){
       b.classList.toggle('on', b.dataset.m === m);
     });
     $('viewWheel').hidden = (m !== 'wheel');
     $('viewTube').hidden = (m !== 'tube');
-    $('viewReel').hidden = (m !== 'reel');
     if(m === 'wheel'){ resizeWheel(); shuffleSectors(); drawWheel(); }
     if(m === 'tube'){ buildSticks(); }
-    if(m === 'reel'){ var f = pickFrom(pool()||[{n:'先加几道菜',c:'点右上角＋'}]); idleReel(f); }
   }
   [].forEach.call($('modes').children, function(b){
     b.onclick = function(){ if(!W.spinning) setMode(b.dataset.m); };
@@ -10931,10 +11861,6 @@ if('serviceWorker' in navigator){
     shuffleSectors();
     if(state.mode === 'wheel') drawWheel();
     if(state.mode === 'tube') buildSticks();
-    if(state.mode === 'reel'){
-      var p = pool();
-      if(p.length) idleReel(pickFrom(p));
-    }
   }
 
   /* ================= 今日宜忌 ================= */
