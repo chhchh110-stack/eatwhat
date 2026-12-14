@@ -701,17 +701,29 @@ if('serviceWorker' in navigator){
   header .icobtn{padding:0 10px;height:30px}
 
   /* ============ 手机端矮屏修复：可滚动 + 紧凑排版 ============ */
-  /* 根源：body 锁死 100dvh + overflow:hidden，内容总高超过带工具栏的
-     手机可视区时，顶部/底部被裁且无法滚动（今日已吃看不到）。 */
-  html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+  /* 根源一：body 锁死 100dvh + overflow:hidden，内容总高超过带工具栏的
+     手机可视区时，顶部/底部被裁且无法滚动（今日已吃看不到）。
+     根源二（微信内置浏览器）：微信顶栏+底栏占高，dvh/svh 在其内核
+     里与实际可视高不一致，min-height:100dvh + .wrap{margin:auto}
+     垂直居中会把内容整体顶下去，底部落到微信工具栏下面；且 html/body
+     双 overflow-y:auto 在 WKWebView 里可能让页面划不动。
+     修法：不依赖任何视口高度单位，内容自然高度、顶对齐、整页滚动，
+     底部留足 padding；仅在足够高的屏幕才恢复垂直居中。 */
+  html{height:auto;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
   body{
-    height:auto;min-height:100svh;min-height:100dvh;
-    justify-content:flex-start;
-    padding-bottom:calc(env(safe-area-inset-bottom) + 18px);
-    -webkit-overflow-scrolling:touch;
+    height:auto;min-height:0;overflow:visible;
+    display:block;justify-content:flex-start;
+    padding-bottom:calc(env(safe-area-inset-bottom) + 30px);
   }
-  .wrap{margin:auto}
+  .wrap{margin:0 auto}
   footer{padding-bottom:2px}
+  @media (min-height:900px){
+    body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+    .wrap{margin:auto}
+  }
+  /* 抽屉高度给 vh 兜底：不支持 dvh 的微信内核里整条声明会失效 */
+  .sheet{max-height:78vh;max-height:78dvh}
+  .resultSheet{max-height:94vh;max-height:94dvh}
   @media (max-height:800px){
     .sub{margin-top:7px}
     .tc{margin-top:11px;padding:10px 2px}
@@ -738,6 +750,28 @@ if('serviceWorker' in navigator){
     .stage{height:226px}
     .tube{zoom:.74}
     .spin{width:56px;height:56px}
+  }
+  /* 微信内置浏览器实际可视高约 550–650px，再紧凑两档，
+     保证核心区+今日已吃尽量一屏可见，最差轻滚到底。 */
+  @media (max-height:600px){
+    body{padding-top:calc(env(safe-area-inset-top) + 4px)}
+    .sub{margin-top:4px}
+    .tc{margin-top:7px;padding:6px 2px}
+    .modes{margin-top:8px}
+    .mode{height:31px}
+    .stage{height:204px;margin-top:0}
+    .tube{zoom:.66}
+    .controls{margin-top:8px}
+    .spinRow{margin-top:9px}
+    .spin{width:52px;height:52px;font-size:17px}
+    footer{margin-top:7px}
+  }
+  @media (max-height:560px){
+    h1{font-size:19px}
+    .tcLine{display:none}
+    .stage{height:186px}
+    .tube{zoom:.6}
+    .spin{width:48px;height:48px}
   }
   @media (max-width:420px){
     body{padding-left:14px;padding-right:14px}
