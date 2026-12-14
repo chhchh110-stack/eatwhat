@@ -260,7 +260,7 @@ if('serviceWorker' in navigator){
   }
   .link::after{content:"";position:absolute;inset:-8px}
   .link:active{color:var(--ink2)}
-  #clearToday{color:var(--accent);opacity:.85}
+  #clearHistory{color:var(--accent);opacity:.85}
   .dot{color:var(--line);font-size:11px}
 
   /* ============ 抽屉 ============ */
@@ -326,6 +326,10 @@ if('serviceWorker' in navigator){
   }
   .histItem .nm{flex:1;font-family:"Songti SC",serif;font-size:14.5px;color:var(--ink)}
   .histItem .tm{font-size:10.5px;color:var(--muted)}
+  .histItem .todayTag{
+    flex:none;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--onAccent);
+    background:var(--accent);border-radius:999px;padding:2px 7px;line-height:1.5;
+  }
   .histItem button{
     border:1px solid var(--line);background:var(--card);color:var(--ink2);
     border-radius:8px;height:26px;padding:0 9px;font-size:11px;font-family:inherit;cursor:pointer;
@@ -702,7 +706,7 @@ if('serviceWorker' in navigator){
 
   /* ============ 手机端矮屏修复：可滚动 + 紧凑排版 ============ */
   /* 根源一：body 锁死 100dvh + overflow:hidden，内容总高超过带工具栏的
-     手机可视区时，顶部/底部被裁且无法滚动（今日已吃看不到）。
+     手机可视区时，顶部/底部被裁且无法滚动（底部记录栏看不到）。
      根源二（微信内置浏览器）：微信顶栏+底栏占高，dvh/svh 在其内核
      里与实际可视高不一致，min-height:100dvh + .wrap{margin:auto}
      垂直居中会把内容整体顶下去，底部落到微信工具栏下面；且 html/body
@@ -752,7 +756,7 @@ if('serviceWorker' in navigator){
     .spin{width:56px;height:56px}
   }
   /* 微信内置浏览器实际可视高约 550–650px，再紧凑两档，
-     保证核心区+今日已吃尽量一屏可见，最差轻滚到底。 */
+     保证核心区+底部记录栏尽量一屏可见，最差轻滚到底。 */
   @media (max-height:600px){
     body{padding-top:calc(env(safe-area-inset-top) + 4px)}
     .sub{margin-top:4px}
@@ -819,21 +823,14 @@ if('serviceWorker' in navigator){
     border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));
     color:var(--accent);
   }
-  .footClear.arm,.sheet h3 button.arm{
+  .footClear.arm{
     background:var(--accent);border-color:var(--accent);color:var(--onAccent);
   }
-  /* 确认态必须压过上面 #clearToday / 下面 #histClear 的 ID 选择器，
+  /* 确认态必须压过上面 #clearHistory 的 ID 选择器，
      否则朱砂字落在朱砂底上全红看不见字 */
-  #clearToday.arm,#histClear.arm{
+  #clearHistory.arm{
     background:var(--accent);border-color:var(--accent);
     color:var(--onAccent);opacity:1;font-weight:700;
-  }
-  /* 抽屉里“最近抽过”标题旁的清空也做成可点小按钮，不再是灰字 */
-  #histClear{
-    min-height:32px;padding:0 13px;border-radius:999px;
-    border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));
-    background:color-mix(in srgb,var(--accent) 8%,var(--card));
-    color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.1em;
   }
   /* 矮屏（微信）：记录栏略收高，并从上方间距里找补，保证一屏可见 */
   @media (max-height:720px){
@@ -914,10 +911,10 @@ if('serviceWorker' in navigator){
   <footer class="footBar">
     <button class="footBtn footMain" id="historyBtn" aria-label="查看最近抽过">
       <span class="footIco" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/><path d="M12 7v5l3.5 2"/></svg></span>
-      <span class="footTxt"><b>最近抽过</b><small>今日已吃 <span id="todayCount">0</span> 道</small></span>
+      <span class="footTxt"><b>最近抽过</b><small>今日已抽 <span id="todayCount">0</span> 道</small></span>
       <span class="footGo" aria-hidden="true">›</span>
     </button>
-    <button class="footBtn footClear" id="clearToday" aria-label="清空今日已吃记录">清空</button>
+    <button class="footBtn footClear" id="clearHistory" aria-label="清空最近抽过记录">清空</button>
   </footer>
 </div>
 
@@ -938,7 +935,7 @@ if('serviceWorker' in navigator){
 
 <!-- 历史 -->
 <div class="sheet" id="sheetHistory">
-  <h3>最近抽过<span class="grow"></span><button id="histClear">清空</button></h3>
+  <h3>最近抽过<span class="grow"></span></h3>
   <div class="histList" id="histList"></div>
 </div>
 
@@ -11936,7 +11933,12 @@ if('serviceWorker' in navigator){
       row.className = 'histItem';
       var d = new Date(r.t || Date.now());
       var hh = ('0'+d.getHours()).slice(-2), mm = ('0'+d.getMinutes()).slice(-2);
-      row.innerHTML = '<span class="nm">'+esc(r.n)+'</span><span class="tm">'+esc(r.c||'')+' · '+hh+':'+mm+'</span>';
+      var now = new Date();
+      var isToday = d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate();
+      var when = isToday ? hh+':'+mm : (d.getMonth()+1)+'月'+d.getDate()+'日 '+hh+':'+mm;
+      row.innerHTML = '<span class="nm">'+esc(r.n)+'</span>'
+        + (isToday ? '<span class="todayTag">今日</span>' : '')
+        + '<span class="tm">'+esc(r.c||'')+' · '+when+'</span>';
       var b = document.createElement('button');
       b.textContent = '放回池子';
       b.onclick = function(){
@@ -11963,21 +11965,14 @@ if('serviceWorker' in navigator){
       btn.dataset.arm = ''; btn.classList.remove('arm'); btn.textContent = '清空';
     }, 3000);
   }
-  $('histClear').onclick = function(){
-    if(!state.recent.length){ toast('还没抽过，没什么可清的'); return; }
-    armClear(this, function(){
-      state.recent = []; save(); renderHist(); toast('已清空历史');
-    });
-  };
-
-  /* ================= 今日 ================= */
+  /* ================= 最近抽过（今日计数 + 统一清空） ================= */
   function renderToday(){ $('todayCount').textContent = state.today.picks.length; }
-  $('clearToday').onclick = function(){
+  $('clearHistory').onclick = function(){
     ensureToday();
-    if(!state.today.picks.length){ toast('今日还没吃，没什么可清的'); return; }
+    if(!state.recent.length && !state.today.picks.length){ toast('还没抽过，没什么可清的'); return; }
     armClear(this, function(){
-      state.today.picks = []; save(); renderToday();
-      refreshAll(); toast('已清空今日记录');
+      state.recent = []; state.today.picks = []; save(); renderToday(); renderHist();
+      refreshAll(); toast('已清空最近抽过');
     });
   };
 
