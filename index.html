@@ -699,6 +699,55 @@ if('serviceWorker' in navigator){
   .museBadge{margin-left:7px;padding:2px 6px}
   header{gap:6px}
   header .icobtn{padding:0 10px;height:30px}
+
+  /* ============ 手机端矮屏修复：可滚动 + 紧凑排版 ============ */
+  /* 根源：body 锁死 100dvh + overflow:hidden，内容总高超过带工具栏的
+     手机可视区时，顶部/底部被裁且无法滚动（今日已吃看不到）。 */
+  html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+  body{
+    height:auto;min-height:100svh;min-height:100dvh;
+    justify-content:flex-start;
+    padding-bottom:calc(env(safe-area-inset-bottom) + 18px);
+    -webkit-overflow-scrolling:touch;
+  }
+  .wrap{margin:auto}
+  footer{padding-bottom:2px}
+  @media (max-height:800px){
+    .sub{margin-top:7px}
+    .tc{margin-top:11px;padding:10px 2px}
+    .modes{margin-top:13px}
+    .stage{height:292px;margin-top:4px}
+    .controls{margin-top:12px}
+    .spinRow{margin-top:14px}
+    .spin{width:66px;height:66px}
+    footer{margin-top:9px}
+  }
+  @media (max-height:720px){
+    .tc{margin-top:9px;padding:8px 2px}
+    .tcLine{margin-top:4px}
+    .modes{margin-top:10px}
+    .mode{height:33px}
+    .stage{height:258px;margin-top:2px}
+    .tube{zoom:.86}
+    .controls{margin-top:10px}
+    .spinRow{margin-top:11px}
+    .spin{width:60px;height:60px;font-size:19px}
+    footer{margin-top:8px}
+  }
+  @media (max-height:620px){
+    .stage{height:226px}
+    .tube{zoom:.74}
+    .spin{width:56px;height:56px}
+  }
+  @media (max-width:420px){
+    body{padding-left:14px;padding-right:14px}
+    h1{font-size:20px}
+    .museBadge{margin-left:5px;padding:1px 5px;font-size:9.5px}
+    header{gap:4px}
+    header .icobtn{padding:0 8px;font-size:11px;letter-spacing:.02em}
+  }
+  .shakeHint{z-index:6}
+  @media (max-height:720px){ .tube{margin-bottom:24px} }
 </style>
 </head>
 <body data-theme="warm">
@@ -10779,7 +10828,8 @@ if('serviceWorker' in navigator){
 
   function resizeWheel(){
     var vw = $('viewWheel').clientWidth || 320;
-    var s = Math.min(vw, 288);
+    var vh = $('viewWheel').clientHeight || 288;
+    var s = Math.min(vw, 288, Math.max(190, vh - 6));
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     cvs.width = Math.round(s*dpr); cvs.height = Math.round(s*dpr);
     cvs.style.width = s+'px'; cvs.style.height = s+'px';
